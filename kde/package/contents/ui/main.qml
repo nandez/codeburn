@@ -9,6 +9,7 @@ PlasmoidItem {
     property var payload: null
     property string errorMessage: ""
     property string period: "today"
+    property string insight: "activity"
 
     readonly property string panelText: {
         if (errorMessage.length > 0) return "!";
@@ -38,6 +39,10 @@ PlasmoidItem {
         client.fetch(newPeriod, "all");
     }
 
+    function setInsight(name) {
+        root.insight = name;
+    }
+
     Component.onCompleted: client.fetch(root.period, "all")
 
     // Honours the refreshIntervalSeconds setting. Clamped to the same 30s floor
@@ -64,6 +69,8 @@ PlasmoidItem {
         payload: root.payload
         errorMessage: root.errorMessage
         period: root.period
+        insight: root.insight
         onPeriodRequested: function (period) { root.setPeriod(period); }
+        onInsightRequested: function (name) { root.setInsight(name); }
     }
 }

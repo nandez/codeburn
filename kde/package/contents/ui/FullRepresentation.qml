@@ -16,6 +16,8 @@ ColumnLayout {
     property string errorMessage: ""
     property string period: "today"
     signal periodRequested(string period)
+    property string insight: "activity"
+    signal insightRequested(string insight)
 
     Layout.minimumWidth: Kirigami.Units.gridUnit * 18
     Layout.minimumHeight: Kirigami.Units.gridUnit * 20
@@ -61,9 +63,64 @@ ColumnLayout {
         onPeriodSelected: function (period) { full.periodRequested(period); }
     }
 
-    ActivityView {
+    InsightTabs {
         Layout.fillWidth: true
-        payload: full.payload
+        current: full.insight
+        onInsightSelected: function (name) { full.insightRequested(name); }
+    }
+
+    Loader {
+        Layout.fillWidth: true
+        sourceComponent: {
+            switch (full.insight) {
+            case "trend":    return trendComponent;
+            case "forecast": return forecastComponent;
+            case "pulse":    return pulseComponent;
+            case "stats":    return statsComponent;
+            default:         return activityComponent;
+            }
+        }
+    }
+
+    Component {
+        id: activityComponent
+        ActivityView { payload: full.payload }
+    }
+
+    Component {
+        id: trendComponent
+        TrendView {
+            payload: full.payload
+            symbol: full.payload ? full.payload.currencySymbol : "$"
+            rate: full.payload ? full.payload.currencyRate : 1
+        }
+    }
+
+    Component {
+        id: forecastComponent
+        ForecastView {
+            payload: full.payload
+            symbol: full.payload ? full.payload.currencySymbol : "$"
+            rate: full.payload ? full.payload.currencyRate : 1
+        }
+    }
+
+    Component {
+        id: pulseComponent
+        PulseView {
+            payload: full.payload
+            symbol: full.payload ? full.payload.currencySymbol : "$"
+            rate: full.payload ? full.payload.currencyRate : 1
+        }
+    }
+
+    Component {
+        id: statsComponent
+        StatsView {
+            payload: full.payload
+            symbol: full.payload ? full.payload.currencySymbol : "$"
+            rate: full.payload ? full.payload.currencyRate : 1
+        }
     }
 
     Item { Layout.fillHeight: true }

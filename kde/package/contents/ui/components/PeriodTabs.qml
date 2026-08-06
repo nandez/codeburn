@@ -9,10 +9,11 @@ RowLayout {
     signal periodSelected(string period)
 
     readonly property var periods: [
-        { id: "today",  label: "Today" },
-        { id: "week",   label: "Week"  },
-        { id: "30days", label: "30d"   },
-        { id: "month",  label: "Month" }
+        { id: "today",  label: "Today"   },
+        { id: "week",   label: "7 Days"  },
+        { id: "30days", label: "30 Days" },
+        { id: "month",  label: "Month"   },
+        { id: "all",    label: "6 Months"}
     ]
 
     Repeater {
