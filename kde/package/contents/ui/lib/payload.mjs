@@ -1,0 +1,55 @@
+// menubar-json carries no schema version, so nothing here may assume a field
+// exists. Every accessor degrades to a safe default.
+
+function num(v) {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function str(v, fallback) {
+  return (typeof v === 'string' && v.length > 0) ? v : fallback;
+}
+
+function list(v) {
+  return Array.isArray(v) ? v : [];
+}
+
+export function normalize(raw) {
+  const root = (raw && typeof raw === 'object') ? raw : {};
+  const current = (root.current && typeof root.current === 'object') ? root.current : {};
+  const currency = (root.currency && typeof root.currency === 'object') ? root.currency : {};
+  const history = (root.history && typeof root.history === 'object') ? root.history : {};
+
+  return {
+    ok: true,
+    error: null,
+    label: str(current.label, ''),
+    cost: num(current.cost),
+    calls: num(current.calls),
+    sessions: num(current.sessions),
+    currencySymbol: str(currency.symbol, '$'),
+    currencyRate: num(currency.rate) || 1,
+    activities: list(current.topActivities)
+      .filter(a => a && typeof a === 'object' && typeof a.name === 'string')
+      .map(a => ({ name: a.name, cost: num(a.cost), turns: num(a.turns) })),
+    models: list(current.topModels)
+      .filter(m => m && typeof m === 'object' && typeof m.name === 'string')
+      .map(m => ({ name: m.name, cost: num(m.cost), calls: num(m.calls) })),
+    daily: list(history.daily)
+      .filter(d => d && typeof d === 'object' && typeof d.date === 'string')
+      .map(d => ({ date: d.date, cost: num(d.cost) })),
+  };
+}
+
+export function parsePayload(stdout) {
+  if (!stdout || !stdout.trim()) {
+    return { ...normalize({}), ok: false, error: 'No output from CodeBurn CLI' };
+  }
+  let raw;
+  try {
+    raw = JSON.parse(stdout);
+  } catch (e) {
+    return { ...normalize({}), ok: false, error: `Invalid JSON from CLI: ${e.message}` };
+  }
+  return normalize(raw);
+}

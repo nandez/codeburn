@@ -1,0 +1,2433 @@
+{
+  "generated": "2026-08-06T13:03:15.017Z",
+  "current": {
+    "label": "Today (2026-08-06)",
+    "cost": 46.217794700000006,
+    "calls": 470,
+    "sessions": 22,
+    "oneShotRate": 0.8823529411764706,
+    "inputTokens": 60077,
+    "outputTokens": 356150,
+    "cacheReadTokens": 44940694,
+    "cacheWriteTokens": 2492855,
+    "cacheHitPercent": 99.86649784289251,
+    "codexCredits": 0,
+    "estimatedCostUSD": 0,
+    "topActivities": [
+      {
+        "name": "Delegation",
+        "cost": 21.157230999999996,
+        "savingsUSD": 0,
+        "turns": 4,
+        "oneShotRate": 0
+      },
+      {
+        "name": "Feature Dev",
+        "cost": 10.485463000000001,
+        "savingsUSD": 0,
+        "turns": 10,
+        "oneShotRate": 1
+      },
+      {
+        "name": "Debugging",
+        "cost": 4.732507399999999,
+        "savingsUSD": 0,
+        "turns": 2,
+        "oneShotRate": 0.5
+      },
+      {
+        "name": "Coding",
+        "cost": 4.602158,
+        "savingsUSD": 0,
+        "turns": 8,
+        "oneShotRate": 1
+      },
+      {
+        "name": "Testing",
+        "cost": 4.557132950000001,
+        "savingsUSD": 0,
+        "turns": 9,
+        "oneShotRate": null
+      },
+      {
+        "name": "General",
+        "cost": 0.651681,
+        "savingsUSD": 0,
+        "turns": 5,
+        "oneShotRate": null
+      },
+      {
+        "name": "Exploration",
+        "cost": 0.031621350000000006,
+        "savingsUSD": 0,
+        "turns": 1,
+        "oneShotRate": null
+      },
+      {
+        "name": "Conversation",
+        "cost": 0,
+        "savingsUSD": 0,
+        "turns": 2,
+        "oneShotRate": null
+      }
+    ],
+    "topModels": [
+      {
+        "name": "claude-opus-5",
+        "cost": 42.978643000000034,
+        "calls": 296,
+        "savingsUSD": 0,
+        "savingsBaselineModel": "",
+        "estimatedCostUSD": 0
+      },
+      {
+        "name": "claude-sonnet-5",
+        "cost": 2.605545800000002,
+        "calls": 95,
+        "savingsUSD": 0,
+        "savingsBaselineModel": "",
+        "estimatedCostUSD": 0
+      },
+      {
+        "name": "claude-haiku-4-5-20251001",
+        "cost": 0.6336059000000002,
+        "calls": 77,
+        "savingsUSD": 0,
+        "savingsBaselineModel": "",
+        "estimatedCostUSD": 0
+      }
+    ],
+    "unpricedModels": [],
+    "localModelSavings": {
+      "totalUSD": 0,
+      "calls": 0,
+      "byModel": [],
+      "byProvider": []
+    },
+    "providers": {
+      "claude": 46.217794700000006
+    },
+    "providerDetails": [
+      {
+        "id": "claude",
+        "label": "Claude",
+        "cost": 46.217794700000006
+      }
+    ],
+    "topProjects": [
+      {
+        "name": "project-a",
+        "cost": 23.20627754999998,
+        "savingsUSD": 0,
+        "sessions": 11,
+        "avgCostPerSession": 2.109661595454544,
+        "sessionDetails": [
+          {
+            "cost": 12.946485999999997,
+            "savingsUSD": 0,
+            "calls": 30,
+            "inputTokens": 58,
+            "outputTokens": 31146,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Opus 5",
+                "cost": 12.946485999999997,
+                "savingsUSD": 0
+              },
+              {
+                "name": "<synthetic>",
+                "cost": 0,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 4.5076905,
+            "savingsUSD": 0,
+            "calls": 53,
+            "inputTokens": 106,
+            "outputTokens": 52107,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Opus 5",
+                "cost": 4.5076905,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 2.1066717500000003,
+            "savingsUSD": 0,
+            "calls": 24,
+            "inputTokens": 48,
+            "outputTokens": 25375,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Opus 5",
+                "cost": 2.1066717500000003,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 1.64433275,
+            "savingsUSD": 0,
+            "calls": 21,
+            "inputTokens": 42,
+            "outputTokens": 20802,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Opus 5",
+                "cost": 1.64433275,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 0.8115211999999999,
+            "savingsUSD": 0,
+            "calls": 33,
+            "inputTokens": 58737,
+            "outputTokens": 13716,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Sonnet 5",
+                "cost": 0.8115211999999999,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 0.4058421,
+            "savingsUSD": 0,
+            "calls": 10,
+            "inputTokens": 20,
+            "outputTokens": 8441,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Sonnet 5",
+                "cost": 0.4058421,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 0.3100954,
+            "savingsUSD": 0,
+            "calls": 9,
+            "inputTokens": 18,
+            "outputTokens": 9817,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Sonnet 5",
+                "cost": 0.3100954,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 0.2248169,
+            "savingsUSD": 0,
+            "calls": 10,
+            "inputTokens": 20,
+            "outputTokens": 3743,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Sonnet 5",
+                "cost": 0.2248169,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 0.14475780000000002,
+            "savingsUSD": 0,
+            "calls": 4,
+            "inputTokens": 8,
+            "outputTokens": 571,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Sonnet 5",
+                "cost": 0.14475780000000002,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 0.0724418,
+            "savingsUSD": 0,
+            "calls": 10,
+            "inputTokens": 82,
+            "outputTokens": 3306,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Haiku 4.5",
+                "cost": 0.0724418,
+                "savingsUSD": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "project-b",
+        "cost": 10.001710150000003,
+        "savingsUSD": 0,
+        "sessions": 7,
+        "avgCostPerSession": 1.428815735714286,
+        "sessionDetails": [
+          {
+            "cost": 8.210745,
+            "savingsUSD": 0,
+            "calls": 20,
+            "inputTokens": 38,
+            "outputTokens": 18185,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Opus 5",
+                "cost": 8.210745,
+                "savingsUSD": 0
+              },
+              {
+                "name": "<synthetic>",
+                "cost": 0,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 0.5529100000000001,
+            "savingsUSD": 0,
+            "calls": 6,
+            "inputTokens": 12,
+            "outputTokens": 5908,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Opus 5",
+                "cost": 0.5529100000000001,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 0.39197835000000003,
+            "savingsUSD": 0,
+            "calls": 49,
+            "inputTokens": 396,
+            "outputTokens": 10411,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Haiku 4.5",
+                "cost": 0.39197835000000003,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 0.27829269999999995,
+            "savingsUSD": 0,
+            "calls": 12,
+            "inputTokens": 24,
+            "outputTokens": 6504,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Sonnet 5",
+                "cost": 0.27829269999999995,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 0.2498091,
+            "savingsUSD": 0,
+            "calls": 8,
+            "inputTokens": 16,
+            "outputTokens": 5995,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Sonnet 5",
+                "cost": 0.2498091,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 0.18041060000000003,
+            "savingsUSD": 0,
+            "calls": 9,
+            "inputTokens": 18,
+            "outputTokens": 3153,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Sonnet 5",
+                "cost": 0.18041060000000003,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 0.13756439999999998,
+            "savingsUSD": 0,
+            "calls": 16,
+            "inputTokens": 130,
+            "outputTokens": 5449,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Haiku 4.5",
+                "cost": 0.13756439999999998,
+                "savingsUSD": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "project-c",
+        "cost": 9.5705655,
+        "savingsUSD": 0,
+        "sessions": 3,
+        "avgCostPerSession": 3.1901885,
+        "sessionDetails": [
+          {
+            "cost": 7.309319499999999,
+            "savingsUSD": 0,
+            "calls": 66,
+            "inputTokens": 132,
+            "outputTokens": 82055,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Opus 5",
+                "cost": 7.309319499999999,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 1.21834,
+            "savingsUSD": 0,
+            "calls": 20,
+            "inputTokens": 40,
+            "outputTokens": 13775,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Opus 5",
+                "cost": 1.21834,
+                "savingsUSD": 0
+              }
+            ]
+          },
+          {
+            "cost": 1.042906,
+            "savingsUSD": 0,
+            "calls": 14,
+            "inputTokens": 26,
+            "outputTokens": 9916,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Opus 5",
+                "cost": 1.042906,
+                "savingsUSD": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "codeburn",
+        "cost": 3.439241500000001,
+        "savingsUSD": 0,
+        "sessions": 1,
+        "avgCostPerSession": 3.439241500000001,
+        "sessionDetails": [
+          {
+            "cost": 3.439241500000001,
+            "savingsUSD": 0,
+            "calls": 44,
+            "inputTokens": 88,
+            "outputTokens": 23493,
+            "date": "2026-08-06",
+            "models": [
+              {
+                "name": "Opus 5",
+                "cost": 3.439241500000001,
+                "savingsUSD": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "modelEfficiency": [
+      {
+        "name": "Haiku 4.5",
+        "costPerEdit": 0.15049613749999996,
+        "oneShotRate": 100
+      },
+      {
+        "name": "Sonnet 5",
+        "costPerEdit": 0.51816905,
+        "oneShotRate": 100
+      },
+      {
+        "name": "Opus 5",
+        "costPerEdit": 2.279521113636364,
+        "oneShotRate": 81.8
+      }
+    ],
+    "topSessions": [
+      {
+        "project": "project-a",
+        "cost": 12.946485999999997,
+        "savingsUSD": 0,
+        "calls": 30,
+        "date": "2026-08-06"
+      },
+      {
+        "project": "project-b",
+        "cost": 8.210745,
+        "savingsUSD": 0,
+        "calls": 20,
+        "date": "2026-08-06"
+      },
+      {
+        "project": "project-c",
+        "cost": 7.309319499999999,
+        "savingsUSD": 0,
+        "calls": 66,
+        "date": "2026-08-06"
+      }
+    ],
+    "workflow": {
+      "corrections": 0,
+      "correctionRate": 0,
+      "medianTimeToFirstEditMs": 240090
+    },
+    "topReworkedFiles": [
+      {
+        "path": "file-1.ts",
+        "sessions": 2,
+        "edits": 5
+      },
+      {
+        "path": "file-2.md",
+        "sessions": 2,
+        "edits": 3
+      },
+      {
+        "path": "file-3.ts",
+        "sessions": 2,
+        "edits": 2
+      },
+      {
+        "path": "file-4.md",
+        "sessions": 1,
+        "edits": 15
+      },
+      {
+        "path": "file-5.md",
+        "sessions": 1,
+        "edits": 11
+      },
+      {
+        "path": "file-6.md",
+        "sessions": 1,
+        "edits": 3
+      },
+      {
+        "path": "file-7.md",
+        "sessions": 1,
+        "edits": 3
+      },
+      {
+        "path": "file-8.py",
+        "sessions": 1,
+        "edits": 3
+      }
+    ],
+    "pricingCoverage": 1,
+    "retryTax": {
+      "totalUSD": 6.838563340909092,
+      "retries": 3,
+      "editTurns": 11,
+      "byModel": [
+        {
+          "name": "Opus 5",
+          "taxUSD": 6.838563340909092,
+          "retries": 3,
+          "retriesPerEdit": 0.3
+        }
+      ]
+    },
+    "routingWaste": {
+      "totalSavingsUSD": 0,
+      "baselineModel": "",
+      "baselineCostPerEdit": 0,
+      "byModel": []
+    },
+    "tools": [
+      {
+        "name": "Bash",
+        "calls": 224
+      },
+      {
+        "name": "Read",
+        "calls": 80
+      },
+      {
+        "name": "Edit",
+        "calls": 73
+      },
+      {
+        "name": "Write",
+        "calls": 20
+      },
+      {
+        "name": "Agent",
+        "calls": 16
+      },
+      {
+        "name": "TaskUpdate",
+        "calls": 8
+      },
+      {
+        "name": "Skill",
+        "calls": 5
+      },
+      {
+        "name": "WebFetch",
+        "calls": 4
+      },
+      {
+        "name": "ToolSearch",
+        "calls": 3
+      },
+      {
+        "name": "SendMessage",
+        "calls": 1
+      }
+    ],
+    "skills": [
+      {
+        "name": "skill-1",
+        "turns": 1,
+        "cost": 0.1941005
+      },
+      {
+        "name": "skill-2",
+        "turns": 1,
+        "cost": 0.1591855
+      },
+      {
+        "name": "skill-3",
+        "turns": 1,
+        "cost": 0.12320550000000001
+      },
+      {
+        "name": "skill-4",
+        "turns": 1,
+        "cost": 0.097276
+      },
+      {
+        "name": "skill-5",
+        "turns": 1,
+        "cost": 0.0779135
+      }
+    ],
+    "subagents": [
+      {
+        "name": "general-purpose",
+        "calls": 16,
+        "cost": 4.1206945
+      }
+    ],
+    "mcpServers": [
+      {
+        "name": "mcp-server-1",
+        "calls": 6
+      }
+    ]
+  },
+  "optimize": {
+    "findingCount": 0,
+    "savingsUSD": 0,
+    "topFindings": []
+  },
+  "history": {
+    "daily": [
+      {
+        "date": "2026-07-01",
+        "cost": 170.3027060000001,
+        "savingsUSD": 0,
+        "calls": 2191,
+        "inputTokens": 2278968,
+        "outputTokens": 1452277,
+        "cacheReadTokens": 232556146,
+        "cacheWriteTokens": 9013286,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 129.62174300000004,
+            "savingsUSD": 0,
+            "calls": 663,
+            "inputTokens": 126253,
+            "outputTokens": 836305
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 40.680963,
+            "savingsUSD": 0,
+            "calls": 1524,
+            "inputTokens": 2152715,
+            "outputTokens": 615972
+          }
+        ]
+      },
+      {
+        "date": "2026-07-02",
+        "cost": 113.3238632000001,
+        "savingsUSD": 0,
+        "calls": 994,
+        "inputTokens": 1313913,
+        "outputTokens": 801750,
+        "cacheReadTokens": 125094023,
+        "cacheWriteTokens": 4040703,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 52.198845750000004,
+            "savingsUSD": 0,
+            "calls": 328,
+            "inputTokens": 55584,
+            "outputTokens": 354475
+          },
+          {
+            "name": "claude-fable-5",
+            "cost": 41.9563585,
+            "savingsUSD": 0,
+            "calls": 152,
+            "inputTokens": 22716,
+            "outputTokens": 149642
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 18.986794799999995,
+            "savingsUSD": 0,
+            "calls": 484,
+            "inputTokens": 1235377,
+            "outputTokens": 286960
+          },
+          {
+            "name": "claude-haiku-4-5-20251001",
+            "cost": 0.18186415000000009,
+            "savingsUSD": 0,
+            "calls": 29,
+            "inputTokens": 236,
+            "outputTokens": 10673
+          }
+        ]
+      },
+      {
+        "date": "2026-07-03",
+        "cost": 167.91016520000028,
+        "savingsUSD": 0,
+        "calls": 729,
+        "inputTokens": 180877,
+        "outputTokens": 623798,
+        "cacheReadTokens": 90834114,
+        "cacheWriteTokens": 5657177,
+        "topModels": [
+          {
+            "name": "claude-fable-5",
+            "cost": 137.7306025,
+            "savingsUSD": 0,
+            "calls": 420,
+            "inputTokens": 73285,
+            "outputTokens": 346960
+          },
+          {
+            "name": "claude-opus-4-8",
+            "cost": 28.7773215,
+            "savingsUSD": 0,
+            "calls": 263,
+            "inputTokens": 95548,
+            "outputTokens": 250725
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 1.4022411999999995,
+            "savingsUSD": 0,
+            "calls": 42,
+            "inputTokens": 12044,
+            "outputTokens": 26113
+          }
+        ]
+      },
+      {
+        "date": "2026-07-04",
+        "cost": 105.94006715000002,
+        "savingsUSD": 0,
+        "calls": 669,
+        "inputTokens": 685760,
+        "outputTokens": 571576,
+        "cacheReadTokens": 69635636,
+        "cacheWriteTokens": 4046728,
+        "topModels": [
+          {
+            "name": "claude-fable-5",
+            "cost": 84.35007900000001,
+            "savingsUSD": 0,
+            "calls": 195,
+            "inputTokens": 20997,
+            "outputTokens": 234689
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 11.056586600000001,
+            "savingsUSD": 0,
+            "calls": 270,
+            "inputTokens": 648237,
+            "outputTokens": 223614
+          },
+          {
+            "name": "claude-opus-4-8",
+            "cost": 9.791593000000006,
+            "savingsUSD": 0,
+            "calls": 87,
+            "inputTokens": 15586,
+            "outputTokens": 73294
+          },
+          {
+            "name": "claude-haiku-4-5-20251001",
+            "cost": 0.74180855,
+            "savingsUSD": 0,
+            "calls": 116,
+            "inputTokens": 940,
+            "outputTokens": 39979
+          }
+        ]
+      },
+      {
+        "date": "2026-07-05",
+        "cost": 159.49482385000013,
+        "savingsUSD": 0,
+        "calls": 1251,
+        "inputTokens": 868453,
+        "outputTokens": 1085434,
+        "cacheReadTokens": 124047148,
+        "cacheWriteTokens": 5545113,
+        "topModels": [
+          {
+            "name": "claude-fable-5",
+            "cost": 102.18155500000002,
+            "savingsUSD": 0,
+            "calls": 285,
+            "inputTokens": 61925,
+            "outputTokens": 311854
+          },
+          {
+            "name": "claude-opus-4-8",
+            "cost": 41.43918775000002,
+            "savingsUSD": 0,
+            "calls": 375,
+            "inputTokens": 69374,
+            "outputTokens": 398409
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 15.065923699999992,
+            "savingsUSD": 0,
+            "calls": 488,
+            "inputTokens": 736334,
+            "outputTokens": 323676
+          },
+          {
+            "name": "claude-haiku-4-5-20251001",
+            "cost": 0.8081574000000004,
+            "savingsUSD": 0,
+            "calls": 101,
+            "inputTokens": 820,
+            "outputTokens": 51495
+          }
+        ]
+      },
+      {
+        "date": "2026-07-06",
+        "cost": 38.10998100000001,
+        "savingsUSD": 0,
+        "calls": 228,
+        "inputTokens": 31211,
+        "outputTokens": 431143,
+        "cacheReadTokens": 41021582,
+        "cacheWriteTokens": 666456,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 38.10998100000001,
+            "savingsUSD": 0,
+            "calls": 228,
+            "inputTokens": 31211,
+            "outputTokens": 431143
+          }
+        ]
+      },
+      {
+        "date": "2026-07-07",
+        "cost": 16.631640500000003,
+        "savingsUSD": 0,
+        "calls": 99,
+        "inputTokens": 19143,
+        "outputTokens": 185279,
+        "cacheReadTokens": 13641581,
+        "cacheWriteTokens": 508316,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 16.631640500000003,
+            "savingsUSD": 0,
+            "calls": 99,
+            "inputTokens": 19143,
+            "outputTokens": 185279
+          }
+        ]
+      },
+      {
+        "date": "2026-07-08",
+        "cost": 25.41882749999999,
+        "savingsUSD": 0,
+        "calls": 389,
+        "inputTokens": 541820,
+        "outputTokens": 227419,
+        "cacheReadTokens": 7335230,
+        "cacheWriteTokens": 2002533,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 25.41882749999999,
+            "savingsUSD": 0,
+            "calls": 389,
+            "inputTokens": 541820,
+            "outputTokens": 227419
+          }
+        ]
+      },
+      {
+        "date": "2026-07-09",
+        "cost": 137.6290526999999,
+        "savingsUSD": 0,
+        "calls": 828,
+        "inputTokens": 1812790,
+        "outputTokens": 1295687,
+        "cacheReadTokens": 117866222,
+        "cacheWriteTokens": 6301435,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 127.19180549999987,
+            "savingsUSD": 0,
+            "calls": 727,
+            "inputTokens": 341873,
+            "outputTokens": 888437
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 10.4372472,
+            "savingsUSD": 0,
+            "calls": 101,
+            "inputTokens": 1470917,
+            "outputTokens": 407250
+          }
+        ]
+      },
+      {
+        "date": "2026-07-10",
+        "cost": 105.98106305,
+        "savingsUSD": 0,
+        "calls": 414,
+        "inputTokens": 2091000,
+        "outputTokens": 1202839,
+        "cacheReadTokens": 59131250,
+        "cacheWriteTokens": 7092774,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 89.53715425000001,
+            "savingsUSD": 0,
+            "calls": 319,
+            "inputTokens": 203595,
+            "outputTokens": 569115
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 16.4439088,
+            "savingsUSD": 0,
+            "calls": 94,
+            "inputTokens": 1887405,
+            "outputTokens": 633724
+          }
+        ]
+      },
+      {
+        "date": "2026-07-11",
+        "cost": 310.3921555999998,
+        "savingsUSD": 0,
+        "calls": 1338,
+        "inputTokens": 1458821,
+        "outputTokens": 2631536,
+        "cacheReadTokens": 335290773,
+        "cacheWriteTokens": 10779473,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 295.9319174999996,
+            "savingsUSD": 0,
+            "calls": 1231,
+            "inputTokens": 13648,
+            "outputTokens": 2072137
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 14.460238099999998,
+            "savingsUSD": 0,
+            "calls": 105,
+            "inputTokens": 1445173,
+            "outputTokens": 559399
+          }
+        ]
+      },
+      {
+        "date": "2026-07-12",
+        "cost": 48.55085739999998,
+        "savingsUSD": 0,
+        "calls": 252,
+        "inputTokens": 257603,
+        "outputTokens": 527021,
+        "cacheReadTokens": 43920720,
+        "cacheWriteTokens": 1972828,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 45.794401499999964,
+            "savingsUSD": 0,
+            "calls": 234,
+            "inputTokens": 23282,
+            "outputTokens": 429423
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 2.7564558999999997,
+            "savingsUSD": 0,
+            "calls": 18,
+            "inputTokens": 234321,
+            "outputTokens": 97598
+          }
+        ]
+      },
+      {
+        "date": "2026-07-13",
+        "cost": 110.98987414999993,
+        "savingsUSD": 0,
+        "calls": 640,
+        "inputTokens": 2825467,
+        "outputTokens": 1128343,
+        "cacheReadTokens": 98779105,
+        "cacheWriteTokens": 6606441,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 87.83717524999997,
+            "savingsUSD": 0,
+            "calls": 339,
+            "inputTokens": 664,
+            "outputTokens": 507098
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 23.15269890000001,
+            "savingsUSD": 0,
+            "calls": 299,
+            "inputTokens": 2824803,
+            "outputTokens": 621245
+          }
+        ]
+      },
+      {
+        "date": "2026-07-14",
+        "cost": 153.18918214999994,
+        "savingsUSD": 0,
+        "calls": 1552,
+        "inputTokens": 2211538,
+        "outputTokens": 1411976,
+        "cacheReadTokens": 230870521,
+        "cacheWriteTokens": 6324682,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 116.82482799999998,
+            "savingsUSD": 0,
+            "calls": 553,
+            "inputTokens": 1105,
+            "outputTokens": 479249
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 36.00340579999999,
+            "savingsUSD": 0,
+            "calls": 936,
+            "inputTokens": 2209951,
+            "outputTokens": 913548
+          },
+          {
+            "name": "claude-haiku-4-5-20251001",
+            "cost": 0.36094835000000003,
+            "savingsUSD": 0,
+            "calls": 59,
+            "inputTokens": 482,
+            "outputTokens": 19179
+          }
+        ]
+      },
+      {
+        "date": "2026-07-15",
+        "cost": 169.83720345,
+        "savingsUSD": 0,
+        "calls": 1660,
+        "inputTokens": 1076358,
+        "outputTokens": 1475574,
+        "cacheReadTokens": 209513581,
+        "cacheWriteTokens": 5953034,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 154.70182974999997,
+            "savingsUSD": 0,
+            "calls": 1175,
+            "inputTokens": 2350,
+            "outputTokens": 1129352
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 15.058324600000002,
+            "savingsUSD": 0,
+            "calls": 464,
+            "inputTokens": 1073886,
+            "outputTokens": 343408
+          },
+          {
+            "name": "claude-haiku-4-5-20251001",
+            "cost": 0.07704910000000001,
+            "savingsUSD": 0,
+            "calls": 15,
+            "inputTokens": 122,
+            "outputTokens": 2814
+          }
+        ]
+      },
+      {
+        "date": "2026-07-16",
+        "cost": 170.34181365000018,
+        "savingsUSD": 0,
+        "calls": 1584,
+        "inputTokens": 1084826,
+        "outputTokens": 1514967,
+        "cacheReadTokens": 205620330,
+        "cacheWriteTokens": 8899745,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 141.76224025000016,
+            "savingsUSD": 0,
+            "calls": 1042,
+            "inputTokens": 2076,
+            "outputTokens": 995748
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 28.57957339999998,
+            "savingsUSD": 0,
+            "calls": 537,
+            "inputTokens": 1082750,
+            "outputTokens": 519219
+          }
+        ]
+      },
+      {
+        "date": "2026-07-17",
+        "cost": 124.09328985000006,
+        "savingsUSD": 0,
+        "calls": 851,
+        "inputTokens": 589203,
+        "outputTokens": 961622,
+        "cacheReadTokens": 140633738,
+        "cacheWriteTokens": 7330434,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 102.99536125000002,
+            "savingsUSD": 0,
+            "calls": 629,
+            "inputTokens": 1250,
+            "outputTokens": 634524
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 21.0979286,
+            "savingsUSD": 0,
+            "calls": 222,
+            "inputTokens": 587953,
+            "outputTokens": 327098
+          }
+        ]
+      },
+      {
+        "date": "2026-07-18",
+        "cost": 113.96429554999996,
+        "savingsUSD": 0,
+        "calls": 600,
+        "inputTokens": 1436286,
+        "outputTokens": 991526,
+        "cacheReadTokens": 152658997,
+        "cacheWriteTokens": 8120455,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 77.75042024999999,
+            "savingsUSD": 0,
+            "calls": 311,
+            "inputTokens": 615,
+            "outputTokens": 506114
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 36.213875300000005,
+            "savingsUSD": 0,
+            "calls": 288,
+            "inputTokens": 1435671,
+            "outputTokens": 485412
+          }
+        ]
+      },
+      {
+        "date": "2026-07-19",
+        "cost": 23.099556800000002,
+        "savingsUSD": 0,
+        "calls": 145,
+        "inputTokens": 641625,
+        "outputTokens": 270353,
+        "cacheReadTokens": 21998577,
+        "cacheWriteTokens": 1676775,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 15.902978999999998,
+            "savingsUSD": 0,
+            "calls": 74,
+            "inputTokens": 147,
+            "outputTokens": 115345
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 7.1965778,
+            "savingsUSD": 0,
+            "calls": 70,
+            "inputTokens": 641478,
+            "outputTokens": 155008
+          }
+        ]
+      },
+      {
+        "date": "2026-07-20",
+        "cost": 8.906133999999996,
+        "savingsUSD": 0,
+        "calls": 65,
+        "inputTokens": 130,
+        "outputTokens": 140508,
+        "cacheReadTokens": 5641308,
+        "cacheWriteTokens": 257213,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 8.906133999999996,
+            "savingsUSD": 0,
+            "calls": 65,
+            "inputTokens": 130,
+            "outputTokens": 140508
+          }
+        ]
+      },
+      {
+        "date": "2026-07-21",
+        "cost": 116.2425002999999,
+        "savingsUSD": 0,
+        "calls": 817,
+        "inputTokens": 442486,
+        "outputTokens": 884067,
+        "cacheReadTokens": 96171996,
+        "cacheWriteTokens": 7584793,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 103.07798374999997,
+            "savingsUSD": 0,
+            "calls": 388,
+            "inputTokens": 774,
+            "outputTokens": 619376
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 12.570591399999994,
+            "savingsUSD": 0,
+            "calls": 369,
+            "inputTokens": 441202,
+            "outputTokens": 238937
+          },
+          {
+            "name": "claude-haiku-4-5-20251001",
+            "cost": 0.59392515,
+            "savingsUSD": 0,
+            "calls": 58,
+            "inputTokens": 510,
+            "outputTokens": 25754
+          }
+        ]
+      },
+      {
+        "date": "2026-07-22",
+        "cost": 133.97991854999995,
+        "savingsUSD": 0,
+        "calls": 1497,
+        "inputTokens": 914683,
+        "outputTokens": 990739,
+        "cacheReadTokens": 159684166,
+        "cacheWriteTokens": 8599614,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 108.64018924999989,
+            "savingsUSD": 0,
+            "calls": 402,
+            "inputTokens": 804,
+            "outputTokens": 469597
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 22.474730600000036,
+            "savingsUSD": 0,
+            "calls": 720,
+            "inputTokens": 910791,
+            "outputTokens": 386727
+          },
+          {
+            "name": "claude-haiku-4-5-20251001",
+            "cost": 2.8649987000000023,
+            "savingsUSD": 0,
+            "calls": 373,
+            "inputTokens": 3088,
+            "outputTokens": 134415
+          }
+        ]
+      },
+      {
+        "date": "2026-07-23",
+        "cost": 94.53946685,
+        "savingsUSD": 0,
+        "calls": 1176,
+        "inputTokens": 511886,
+        "outputTokens": 701683,
+        "cacheReadTokens": 105922002,
+        "cacheWriteTokens": 6418497,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 75.553355,
+            "savingsUSD": 0,
+            "calls": 407,
+            "inputTokens": 814,
+            "outputTokens": 442062
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 18.50457330000003,
+            "savingsUSD": 0,
+            "calls": 700,
+            "inputTokens": 510538,
+            "outputTokens": 238511
+          },
+          {
+            "name": "claude-haiku-4-5-20251001",
+            "cost": 0.48153855,
+            "savingsUSD": 0,
+            "calls": 66,
+            "inputTokens": 534,
+            "outputTokens": 21110
+          }
+        ]
+      },
+      {
+        "date": "2026-07-24",
+        "cost": 53.6802223,
+        "savingsUSD": 0,
+        "calls": 297,
+        "inputTokens": 277598,
+        "outputTokens": 269502,
+        "cacheReadTokens": 37831551,
+        "cacheWriteTokens": 3739479,
+        "topModels": [
+          {
+            "name": "claude-opus-4-8",
+            "cost": 48.601696000000004,
+            "savingsUSD": 0,
+            "calls": 113,
+            "inputTokens": 226,
+            "outputTokens": 203332
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 5.078526300000004,
+            "savingsUSD": 0,
+            "calls": 184,
+            "inputTokens": 277372,
+            "outputTokens": 66170
+          }
+        ]
+      },
+      {
+        "date": "2026-07-25",
+        "cost": 230.5648507500003,
+        "savingsUSD": 0,
+        "calls": 1367,
+        "inputTokens": 2711025,
+        "outputTokens": 1472253,
+        "cacheReadTokens": 208618397,
+        "cacheWriteTokens": 15056717,
+        "topModels": [
+          {
+            "name": "claude-opus-5",
+            "cost": 98.46891449999995,
+            "savingsUSD": 0,
+            "calls": 341,
+            "inputTokens": 682,
+            "outputTokens": 285144
+          },
+          {
+            "name": "claude-opus-4-8",
+            "cost": 96.61123775000004,
+            "savingsUSD": 0,
+            "calls": 279,
+            "inputTokens": 553,
+            "outputTokens": 471151
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 35.48469850000003,
+            "savingsUSD": 0,
+            "calls": 745,
+            "inputTokens": 2709790,
+            "outputTokens": 715958
+          }
+        ]
+      },
+      {
+        "date": "2026-07-26",
+        "cost": 149.12039109999998,
+        "savingsUSD": 0,
+        "calls": 480,
+        "inputTokens": 359826,
+        "outputTokens": 581453,
+        "cacheReadTokens": 134582979,
+        "cacheWriteTokens": 7662557,
+        "topModels": [
+          {
+            "name": "claude-opus-5",
+            "cost": 125.14427299999997,
+            "savingsUSD": 0,
+            "calls": 388,
+            "inputTokens": 775,
+            "outputTokens": 399107
+          },
+          {
+            "name": "claude-opus-4-8",
+            "cost": 19.288424999999997,
+            "savingsUSD": 0,
+            "calls": 32,
+            "inputTokens": 63,
+            "outputTokens": 60244
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 4.687693100000001,
+            "savingsUSD": 0,
+            "calls": 59,
+            "inputTokens": 358988,
+            "outputTokens": 122102
+          }
+        ]
+      },
+      {
+        "date": "2026-07-27",
+        "cost": 166.4316512000002,
+        "savingsUSD": 0,
+        "calls": 950,
+        "inputTokens": 284028,
+        "outputTokens": 762255,
+        "cacheReadTokens": 214603040,
+        "cacheWriteTokens": 4801861,
+        "topModels": [
+          {
+            "name": "claude-opus-5",
+            "cost": 97.8712860000001,
+            "savingsUSD": 0,
+            "calls": 553,
+            "inputTokens": 1106,
+            "outputTokens": 432716
+          },
+          {
+            "name": "claude-opus-4-8",
+            "cost": 64.01075800000001,
+            "savingsUSD": 0,
+            "calls": 268,
+            "inputTokens": 536,
+            "outputTokens": 232387
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 4.423893999999999,
+            "savingsUSD": 0,
+            "calls": 114,
+            "inputTokens": 282274,
+            "outputTokens": 92602
+          },
+          {
+            "name": "claude-haiku-4-5-20251001",
+            "cost": 0.1257132,
+            "savingsUSD": 0,
+            "calls": 13,
+            "inputTokens": 112,
+            "outputTokens": 4550
+          }
+        ]
+      },
+      {
+        "date": "2026-07-28",
+        "cost": 190.53242304999984,
+        "savingsUSD": 0,
+        "calls": 1362,
+        "inputTokens": 695407,
+        "outputTokens": 1091176,
+        "cacheReadTokens": 199870325,
+        "cacheWriteTokens": 10696456,
+        "topModels": [
+          {
+            "name": "claude-opus-5",
+            "cost": 171.37884649999995,
+            "savingsUSD": 0,
+            "calls": 794,
+            "inputTokens": 1588,
+            "outputTokens": 775220
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 18.397152700000014,
+            "savingsUSD": 0,
+            "calls": 503,
+            "inputTokens": 693287,
+            "outputTokens": 277305
+          },
+          {
+            "name": "claude-haiku-4-5-20251001",
+            "cost": 0.7564238500000002,
+            "savingsUSD": 0,
+            "calls": 65,
+            "inputTokens": 532,
+            "outputTokens": 38651
+          }
+        ]
+      },
+      {
+        "date": "2026-07-29",
+        "cost": 64.82511449999997,
+        "savingsUSD": 0,
+        "calls": 311,
+        "inputTokens": 622,
+        "outputTokens": 355141,
+        "cacheReadTokens": 93793079,
+        "cacheWriteTokens": 904694,
+        "topModels": [
+          {
+            "name": "claude-opus-5",
+            "cost": 64.82511449999997,
+            "savingsUSD": 0,
+            "calls": 311,
+            "inputTokens": 622,
+            "outputTokens": 355141
+          }
+        ]
+      },
+      {
+        "date": "2026-07-30",
+        "cost": 68.55753599999997,
+        "savingsUSD": 0,
+        "calls": 371,
+        "inputTokens": 742,
+        "outputTokens": 387260,
+        "cacheReadTokens": 91065287,
+        "cacheWriteTokens": 1362787,
+        "topModels": [
+          {
+            "name": "claude-opus-5",
+            "cost": 68.55753599999997,
+            "savingsUSD": 0,
+            "calls": 371,
+            "inputTokens": 742,
+            "outputTokens": 387260
+          }
+        ]
+      },
+      {
+        "date": "2026-07-31",
+        "cost": 82.48274540000013,
+        "savingsUSD": 0,
+        "calls": 819,
+        "inputTokens": 942330,
+        "outputTokens": 809221,
+        "cacheReadTokens": 95537219,
+        "cacheWriteTokens": 4653752,
+        "topModels": [
+          {
+            "name": "claude-opus-5",
+            "cost": 68.71120299999998,
+            "savingsUSD": 0,
+            "calls": 429,
+            "inputTokens": 856,
+            "outputTokens": 530082
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 12.163489699999992,
+            "savingsUSD": 0,
+            "calls": 244,
+            "inputTokens": 940292,
+            "outputTokens": 208592
+          },
+          {
+            "name": "claude-haiku-4-5-20251001",
+            "cost": 1.6080527000000002,
+            "savingsUSD": 0,
+            "calls": 144,
+            "inputTokens": 1182,
+            "outputTokens": 70547
+          }
+        ]
+      },
+      {
+        "date": "2026-08-01",
+        "cost": 203.73353549999982,
+        "savingsUSD": 0,
+        "calls": 1088,
+        "inputTokens": 2174,
+        "outputTokens": 1031870,
+        "cacheReadTokens": 307827131,
+        "cacheWriteTokens": 2401235,
+        "topModels": [
+          {
+            "name": "claude-opus-5",
+            "cost": 203.73353549999982,
+            "savingsUSD": 0,
+            "calls": 1087,
+            "inputTokens": 2174,
+            "outputTokens": 1031870
+          }
+        ]
+      },
+      {
+        "date": "2026-08-02",
+        "cost": 0,
+        "savingsUSD": 0,
+        "calls": 1,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "topModels": []
+      },
+      {
+        "date": "2026-08-03",
+        "cost": 34.68571749999998,
+        "savingsUSD": 0,
+        "calls": 287,
+        "inputTokens": 574,
+        "outputTokens": 302217,
+        "cacheReadTokens": 40712965,
+        "cacheWriteTokens": 677094,
+        "topModels": [
+          {
+            "name": "claude-opus-5",
+            "cost": 34.68571749999998,
+            "savingsUSD": 0,
+            "calls": 287,
+            "inputTokens": 574,
+            "outputTokens": 302217
+          }
+        ]
+      },
+      {
+        "date": "2026-08-04",
+        "cost": 110.28371049999991,
+        "savingsUSD": 0,
+        "calls": 729,
+        "inputTokens": 1458,
+        "outputTokens": 715257,
+        "cacheReadTokens": 153095071,
+        "cacheWriteTokens": 1584746,
+        "topModels": [
+          {
+            "name": "claude-opus-5",
+            "cost": 110.28371049999991,
+            "savingsUSD": 0,
+            "calls": 729,
+            "inputTokens": 1458,
+            "outputTokens": 715257
+          }
+        ]
+      },
+      {
+        "date": "2026-08-05",
+        "cost": 162.2573397999998,
+        "savingsUSD": 0,
+        "calls": 1726,
+        "inputTokens": 655564,
+        "outputTokens": 1161159,
+        "cacheReadTokens": 210858868,
+        "cacheWriteTokens": 7922410,
+        "topModels": [
+          {
+            "name": "claude-opus-5",
+            "cost": 143.13931225,
+            "savingsUSD": 0,
+            "calls": 949,
+            "inputTokens": 1898,
+            "outputTokens": 673862
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 16.30995290000001,
+            "savingsUSD": 0,
+            "calls": 445,
+            "inputTokens": 650982,
+            "outputTokens": 365097
+          },
+          {
+            "name": "claude-haiku-4-5-20251001",
+            "cost": 2.80807465,
+            "savingsUSD": 0,
+            "calls": 330,
+            "inputTokens": 2684,
+            "outputTokens": 122200
+          }
+        ]
+      },
+      {
+        "date": "2026-08-06",
+        "cost": 46.217794700000006,
+        "savingsUSD": 0,
+        "calls": 470,
+        "inputTokens": 60077,
+        "outputTokens": 356150,
+        "cacheReadTokens": 44940694,
+        "cacheWriteTokens": 2492855,
+        "topModels": [
+          {
+            "name": "claude-opus-5",
+            "cost": 42.978643000000034,
+            "savingsUSD": 0,
+            "calls": 296,
+            "inputTokens": 590,
+            "outputTokens": 282762
+          },
+          {
+            "name": "claude-sonnet-5",
+            "cost": 2.605545800000002,
+            "savingsUSD": 0,
+            "calls": 95,
+            "inputTokens": 58861,
+            "outputTokens": 51940
+          },
+          {
+            "name": "claude-haiku-4-5-20251001",
+            "cost": 0.6336059000000002,
+            "savingsUSD": 0,
+            "calls": 77,
+            "inputTokens": 626,
+            "outputTokens": 21448
+          }
+        ]
+      }
+    ],
+    "timeline": {
+      "bucketMinutes": 15,
+      "modelSeries": [
+        {
+          "id": "model_0",
+          "label": "claude-opus-5"
+        },
+        {
+          "id": "model_1",
+          "label": "claude-sonnet-5"
+        },
+        {
+          "id": "model_2",
+          "label": "claude-haiku-4-5-20251001"
+        },
+        {
+          "id": "model_3",
+          "label": "Other model"
+        }
+      ],
+      "sessionSeries": [
+        {
+          "id": "session_0",
+          "label": "project-a · session-1 (claude)"
+        },
+        {
+          "id": "session_1",
+          "label": "project-b · session-2 (claude)"
+        },
+        {
+          "id": "session_2",
+          "label": "project-c · session-3 (claude)"
+        },
+        {
+          "id": "session_3",
+          "label": "project-a · session-4 (claude)"
+        },
+        {
+          "id": "session_4",
+          "label": "project-x · session-5 (claude)"
+        },
+        {
+          "id": "session_5",
+          "label": "project-a · session-6 (claude)"
+        },
+        {
+          "id": "session_6",
+          "label": "project-a · session-7 (claude)"
+        },
+        {
+          "id": "session_other",
+          "label": "project-x · session-8 (claude)"
+        }
+      ],
+      "points": [
+        {
+          "timestamp": "2026-08-06T03:00:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T03:15:00.000Z",
+          "cost": 3.2943705000000003,
+          "tokens": 678,
+          "models": [
+            {
+              "seriesId": "model_0",
+              "cost": 3.2943705000000003,
+              "tokens": 678
+            }
+          ],
+          "sessions": [
+            {
+              "seriesId": "session_0",
+              "cost": 3.2943705000000003,
+              "tokens": 678
+            }
+          ]
+        },
+        {
+          "timestamp": "2026-08-06T03:30:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T03:45:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T04:00:00.000Z",
+          "cost": 0.37184930000000005,
+          "tokens": 2386,
+          "models": [
+            {
+              "seriesId": "model_1",
+              "cost": 0.14475780000000002,
+              "tokens": 579
+            },
+            {
+              "seriesId": "model_0",
+              "cost": 0.2270915,
+              "tokens": 1807
+            }
+          ],
+          "sessions": [
+            {
+              "seriesId": "session_0",
+              "cost": 0.2270915,
+              "tokens": 1807
+            },
+            {
+              "seriesId": "session_other",
+              "cost": 0.14475780000000002,
+              "tokens": 579
+            }
+          ]
+        },
+        {
+          "timestamp": "2026-08-06T04:15:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T04:30:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T04:45:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T05:00:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T05:15:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T05:30:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T05:45:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T06:00:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T06:15:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T06:30:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T06:45:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T07:00:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T07:15:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T07:30:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T07:45:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T08:00:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T08:15:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T08:30:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T08:45:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T09:00:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T09:15:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T09:30:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T09:45:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T10:00:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T10:15:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T10:30:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T10:45:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T11:00:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T11:15:00.000Z",
+          "cost": 0,
+          "tokens": 0,
+          "models": [],
+          "sessions": []
+        },
+        {
+          "timestamp": "2026-08-06T11:30:00.000Z",
+          "cost": 5.666967999999997,
+          "tokens": 17003,
+          "models": [
+            {
+              "seriesId": "model_3",
+              "cost": 0,
+              "tokens": 0
+            },
+            {
+              "seriesId": "model_0",
+              "cost": 5.573803999999999,
+              "tokens": 14017
+            },
+            {
+              "seriesId": "model_2",
+              "cost": 0.093164,
+              "tokens": 2986
+            }
+          ],
+          "sessions": [
+            {
+              "seriesId": "session_0",
+              "cost": 0,
+              "tokens": 0
+            },
+            {
+              "seriesId": "session_1",
+              "cost": 4.530898,
+              "tokens": 4075
+            },
+            {
+              "seriesId": "session_other",
+              "cost": 1.1360700000000001,
+              "tokens": 12928
+            }
+          ]
+        },
+        {
+          "timestamp": "2026-08-06T11:45:00.000Z",
+          "cost": 8.765049099999997,
+          "tokens": 50178,
+          "models": [
+            {
+              "seriesId": "model_0",
+              "cost": 7.988188500000001,
+              "tokens": 30284
+            },
+            {
+              "seriesId": "model_1",
+              "cost": 0.6600184000000001,
+              "tokens": 13913
+            },
+            {
+              "seriesId": "model_2",
+              "cost": 0.1168422,
+              "tokens": 5981
+            }
+          ],
+          "sessions": [
+            {
+              "seriesId": "session_0",
+              "cost": 5.646956999999999,
+              "tokens": 7825
+            },
+            {
+              "seriesId": "session_1",
+              "cost": 0.48313649999999997,
+              "tokens": 1963
+            },
+            {
+              "seriesId": "session_2",
+              "cost": 1.8580950000000003,
+              "tokens": 20496
+            },
+            {
+              "seriesId": "session_other",
+              "cost": 0.7768606,
+              "tokens": 19894
+            }
+          ]
+        },
+        {
+          "timestamp": "2026-08-06T12:00:00.000Z",
+          "cost": 3.5901655500000005,
+          "tokens": 91180,
+          "models": [
+            {
+              "seriesId": "model_0",
+              "cost": 2.6308809999999996,
+              "tokens": 13383
+            },
+            {
+              "seriesId": "model_1",
+              "cost": 0.8356376,
+              "tokens": 73529
+            },
+            {
+              "seriesId": "model_2",
+              "cost": 0.12364695000000003,
+              "tokens": 4268
+            }
+          ],
+          "sessions": [
+            {
+              "seriesId": "session_0",
+              "cost": 1.3071059999999999,
+              "tokens": 4594
+            },
+            {
+              "seriesId": "session_6",
+              "cost": 0.8115211999999999,
+              "tokens": 72453
+            },
+            {
+              "seriesId": "session_1",
+              "cost": 0.7090655,
+              "tokens": 2323
+            },
+            {
+              "seriesId": "session_2",
+              "cost": 0.6147094999999999,
+              "tokens": 6466
+            },
+            {
+              "seriesId": "session_other",
+              "cost": 0.14776335000000002,
+              "tokens": 5344
+            }
+          ]
+        },
+        {
+          "timestamp": "2026-08-06T12:15:00.000Z",
+          "cost": 7.4353988,
+          "tokens": 97777,
+          "models": [
+            {
+              "seriesId": "model_0",
+              "cost": 6.87879575,
+              "tokens": 81761
+            },
+            {
+              "seriesId": "model_1",
+              "cost": 0.4896477,
+              "tokens": 13734
+            },
+            {
+              "seriesId": "model_2",
+              "cost": 0.06695535,
+              "tokens": 2282
+            }
+          ],
+          "sessions": [
+            {
+              "seriesId": "session_0",
+              "cost": 1.3367755,
+              "tokens": 9827
+            },
+            {
+              "seriesId": "session_5",
+              "cost": 2.1066717500000003,
+              "tokens": 25423
+            },
+            {
+              "seriesId": "session_1",
+              "cost": 0.4957135,
+              "tokens": 2260
+            },
+            {
+              "seriesId": "session_2",
+              "cost": 2.939635,
+              "tokens": 44251
+            },
+            {
+              "seriesId": "session_other",
+              "cost": 0.55660305,
+              "tokens": 16016
+            }
+          ]
+        },
+        {
+          "timestamp": "2026-08-06T12:30:00.000Z",
+          "cost": 7.6293335,
+          "tokens": 68770,
+          "models": [
+            {
+              "seriesId": "model_0",
+              "cost": 7.441510249999999,
+              "tokens": 62202
+            },
+            {
+              "seriesId": "model_1",
+              "cost": 0.07025680000000001,
+              "tokens": 2112
+            },
+            {
+              "seriesId": "model_2",
+              "cost": 0.11756645,
+              "tokens": 4456
+            }
+          ],
+          "sessions": [
+            {
+              "seriesId": "session_3",
+              "cost": 3.9587357499999998,
+              "tokens": 45171
+            },
+            {
+              "seriesId": "session_1",
+              "cost": 0.767481,
+              "tokens": 3276
+            },
+            {
+              "seriesId": "session_2",
+              "cost": 1.89688,
+              "tokens": 10974
+            },
+            {
+              "seriesId": "session_4",
+              "cost": 0.8184135000000002,
+              "tokens": 2781
+            },
+            {
+              "seriesId": "session_other",
+              "cost": 0.18782325,
+              "tokens": 6568
+            }
+          ]
+        },
+        {
+          "timestamp": "2026-08-06T12:45:00.000Z",
+          "cost": 6.9874843,
+          "tokens": 60941,
+          "models": [
+            {
+              "seriesId": "model_0",
+              "cost": 6.69164275,
+              "tokens": 55669
+            },
+            {
+              "seriesId": "model_1",
+              "cost": 0.18041060000000003,
+              "tokens": 3171
+            },
+            {
+              "seriesId": "model_2",
+              "cost": 0.11543094999999999,
+              "tokens": 2101
+            }
+          ],
+          "sessions": [
+            {
+              "seriesId": "session_0",
+              "cost": 0.80461,
+              "tokens": 3721
+            },
+            {
+              "seriesId": "session_3",
+              "cost": 0.54895475,
+              "tokens": 7042
+            },
+            {
+              "seriesId": "session_1",
+              "cost": 1.2244504999999999,
+              "tokens": 4326
+            },
+            {
+              "seriesId": "session_4",
+              "cost": 1.3153289999999997,
+              "tokens": 12129
+            },
+            {
+              "seriesId": "session_other",
+              "cost": 3.09414005,
+              "tokens": 33723
+            }
+          ]
+        },
+        {
+          "timestamp": "2026-08-06T13:00:00.000Z",
+          "cost": 2.47717565,
+          "tokens": 27314,
+          "models": [
+            {
+              "seriesId": "model_0",
+              "cost": 2.25235875,
+              "tokens": 23551
+            },
+            {
+              "seriesId": "model_1",
+              "cost": 0.2248169,
+              "tokens": 3763
+            }
+          ],
+          "sessions": [
+            {
+              "seriesId": "session_0",
+              "cost": 0.3295755,
+              "tokens": 2752
+            },
+            {
+              "seriesId": "session_4",
+              "cost": 1.3054990000000002,
+              "tokens": 8671
+            },
+            {
+              "seriesId": "session_other",
+              "cost": 0.8421011500000001,
+              "tokens": 15891
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "currency": {
+    "code": "USD",
+    "symbol": "$",
+    "rate": 1
+  }
+}
