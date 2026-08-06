@@ -93,3 +93,15 @@ describe('buildCommand', () => {
     expect(cmd).not.toContain('&&')
   })
 })
+
+describe('buildArgv — six month period', () => {
+  it('passes the all period through unchanged', () => {
+    expect(buildArgv('all', 'all', '')).toContain('all')
+    expect(buildArgv('all', 'all', '')).toEqual([
+      'codeburn', 'status',
+      '--format', 'menubar-json',
+      '--period', 'all',
+      '--no-optimize',
+    ])
+  })
+})
