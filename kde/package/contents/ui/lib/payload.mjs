@@ -41,15 +41,25 @@ export function normalize(raw) {
   };
 }
 
+// Object.assign rather than object spread: QML's JS engine parses ES2015-era
+// syntax but rejects `{ ...obj }` in an object literal with "Unexpected token
+// `...'". normalize({}) returns a fresh object every call, so assigning the
+// failure fields straight into it is safe.
 export function parsePayload(stdout) {
   if (!stdout || !stdout.trim()) {
-    return { ...normalize({}), ok: false, error: 'No output from CodeBurn CLI' };
+    return Object.assign(normalize({}), {
+      ok: false,
+      error: 'No output from CodeBurn CLI',
+    });
   }
   let raw;
   try {
     raw = JSON.parse(stdout);
   } catch (e) {
-    return { ...normalize({}), ok: false, error: `Invalid JSON from CLI: ${e.message}` };
+    return Object.assign(normalize({}), {
+      ok: false,
+      error: `Invalid JSON from CLI: ${e.message}`,
+    });
   }
   return normalize(raw);
 }
