@@ -57,3 +57,56 @@ describe('normalize', () => {
     expect(result.activities[0].name).toBe('Coding')
   })
 })
+
+describe('normalize — extended fields', () => {
+  it('carries savings, cache hit and one-shot rate', () => {
+    const r = normalize({ current: { savingsUSD: 3.5, cacheHitPercent: 91.2, oneShotRate: 0.83 } })
+    expect(r.savings).toBe(3.5)
+    expect(r.cacheHitPercent).toBe(91.2)
+    expect(r.oneShotRate).toBe(0.83)
+  })
+
+  it('defaults a missing one-shot rate to null rather than zero', () => {
+    expect(normalize({}).oneShotRate).toBeNull()
+  })
+
+  it('carries per-activity one-shot rate, null when absent', () => {
+    const r = normalize({
+      current: { topActivities: [
+        { name: 'Coding', cost: 1, turns: 2, oneShotRate: 0.5 },
+        { name: 'Testing', cost: 1, turns: 2 },
+      ] },
+    })
+    expect(r.activities[0].oneShotRate).toBe(0.5)
+    expect(r.activities[1].oneShotRate).toBeNull()
+  })
+
+  it('carries optimize finding count and savings', () => {
+    const r = normalize({ optimize: { findingCount: 4, savingsUSD: 12.5 } })
+    expect(r.findingCount).toBe(4)
+    expect(r.findingSavings).toBe(12.5)
+  })
+
+  it('carries the currency code the CLI applied', () => {
+    expect(normalize({ currency: { code: 'EUR', symbol: '€', rate: 0.9 } }).currencyCode).toBe('EUR')
+  })
+
+  it('defaults the currency code to USD', () => {
+    expect(normalize({}).currencyCode).toBe('USD')
+  })
+
+  it('carries calls and token counts on daily entries', () => {
+    const r = normalize({ history: { daily: [
+      { date: '2026-08-01', cost: 5, calls: 120, inputTokens: 900, outputTokens: 300 },
+    ] } })
+    expect(r.daily[0].calls).toBe(120)
+    expect(r.daily[0].inputTokens).toBe(900)
+    expect(r.daily[0].outputTokens).toBe(300)
+  })
+
+  it('still survives an empty object', () => {
+    const r = normalize({})
+    expect(r.findingCount).toBe(0)
+    expect(r.daily).toEqual([])
+  })
+})

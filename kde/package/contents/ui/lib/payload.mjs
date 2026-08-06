@@ -10,6 +10,11 @@ function str(v, fallback) {
   return (typeof v === 'string' && v.length > 0) ? v : fallback;
 }
 
+function numOrNull(v) {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
 function list(v) {
   return Array.isArray(v) ? v : [];
 }
@@ -19,6 +24,7 @@ export function normalize(raw) {
   const current = (root.current && typeof root.current === 'object') ? root.current : {};
   const currency = (root.currency && typeof root.currency === 'object') ? root.currency : {};
   const history = (root.history && typeof root.history === 'object') ? root.history : {};
+  const optimize = (root.optimize && typeof root.optimize === 'object') ? root.optimize : {};
 
   return {
     ok: true,
@@ -27,17 +33,34 @@ export function normalize(raw) {
     cost: num(current.cost),
     calls: num(current.calls),
     sessions: num(current.sessions),
+    savings: num(current.savingsUSD),
+    cacheHitPercent: num(current.cacheHitPercent),
+    oneShotRate: numOrNull(current.oneShotRate),
+    findingCount: num(optimize.findingCount),
+    findingSavings: num(optimize.savingsUSD),
+    currencyCode: str(currency.code, 'USD'),
     currencySymbol: str(currency.symbol, '$'),
     currencyRate: num(currency.rate) || 1,
     activities: list(current.topActivities)
       .filter(a => a && typeof a === 'object' && typeof a.name === 'string')
-      .map(a => ({ name: a.name, cost: num(a.cost), turns: num(a.turns) })),
+      .map(a => ({
+        name: a.name,
+        cost: num(a.cost),
+        turns: num(a.turns),
+        oneShotRate: numOrNull(a.oneShotRate),
+      })),
     models: list(current.topModels)
       .filter(m => m && typeof m === 'object' && typeof m.name === 'string')
       .map(m => ({ name: m.name, cost: num(m.cost), calls: num(m.calls) })),
     daily: list(history.daily)
       .filter(d => d && typeof d === 'object' && typeof d.date === 'string')
-      .map(d => ({ date: d.date, cost: num(d.cost) })),
+      .map(d => ({
+        date: d.date,
+        cost: num(d.cost),
+        calls: num(d.calls),
+        inputTokens: num(d.inputTokens),
+        outputTokens: num(d.outputTokens),
+      })),
   };
 }
 
