@@ -84,7 +84,11 @@ ColumnLayout {
 
     Component {
         id: activityComponent
-        ActivityView { payload: full.payload }
+        ActivityView {
+            payload: full.payload
+            symbol: full.payload ? full.payload.currencySymbol : "$"
+            rate: full.payload ? full.payload.currencyRate : 1
+        }
     }
 
     Component {
