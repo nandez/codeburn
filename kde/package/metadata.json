@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Nandez",
+                "Email": "nandezcom@gmail.com"
+            }
+        ],
+        "BugReportUrl": "https://github.com/getagentseal/codeburn/issues",
+        "Category": "System Information",
+        "Description": "Monitor AI coding assistant token usage and costs",
+        "EnabledByDefault": true,
+        "Icon": "utilities-system-monitor",
+        "Id": "dev.codeburn.plasmoid",
+        "License": "MIT",
+        "Name": "CodeBurn Monitor",
+        "Version": "0.1.0",
+        "Website": "https://github.com/getagentseal/codeburn"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
