@@ -32,6 +32,16 @@ describe('chartColumns', () => {
     expect(r.columns[0].fraction).toBeGreaterThanOrEqual(2 / 52)
   })
 
+  it('scales only against days inside the window, not older larger ones', () => {
+    // A huge day 20 slots back must not shrink the bars inside the window.
+    const older = day('2026-07-01', 500_000, 500_000)
+    const window19 = Array.from({ length: 19 }, (_, i) => day(`2026-08-${i + 1}`, 10, 10))
+    const r = chartColumns([older, ...window19], 52)
+    expect(r.columns).toHaveLength(19)
+    expect(r.columns[0].fraction).toBe(1)   // uniform inside the window -> all at full height
+    expect(r.totalIn).toBe(19 * 10)         // totals also exclude the out-of-window day
+  })
+
   it('totals input and output tokens across the window', () => {
     const r = chartColumns([day('a', 10, 5), day('b', 20, 15)], 52)
     expect(r.totalIn).toBe(30)
