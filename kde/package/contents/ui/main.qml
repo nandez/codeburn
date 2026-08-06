@@ -1,6 +1,5 @@
 import QtQuick
 import org.kde.plasma.plasmoid
-import org.kde.plasma.components as PlasmaComponents
 
 import "lib/format.mjs" as Format
 
@@ -30,6 +29,14 @@ PlasmoidItem {
         }
     }
 
+    function setPeriod(newPeriod) {
+        if (newPeriod === root.period)
+            return;
+        root.period = newPeriod;
+        root.payload = null;
+        client.fetch(newPeriod, "all");
+    }
+
     Component.onCompleted: client.fetch(root.period, "all")
 
     preferredRepresentation: compactRepresentation
@@ -39,9 +46,10 @@ PlasmoidItem {
         onToggleExpanded: root.expanded = !root.expanded
     }
 
-    fullRepresentation: PlasmaComponents.Label {
-        text: root.errorMessage.length > 0
-              ? root.errorMessage
-              : (root.payload ? root.payload.label : "Loading…")
+    fullRepresentation: FullRepresentation {
+        payload: root.payload
+        errorMessage: root.errorMessage
+        period: root.period
+        onPeriodRequested: function (period) { root.setPeriod(period); }
     }
 }
