@@ -34,8 +34,9 @@ PlasmoidItem {
 
     preferredRepresentation: compactRepresentation
 
-    compactRepresentation: PlasmaComponents.Label {
-        text: root.panelText
+    compactRepresentation: CompactRepresentation {
+        panelText: root.panelText
+        onToggleExpanded: root.expanded = !root.expanded
     }
 
     fullRepresentation: PlasmaComponents.Label {
