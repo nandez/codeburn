@@ -40,6 +40,19 @@ PlasmoidItem {
 
     Component.onCompleted: client.fetch(root.period, "all")
 
+    // Honours the refreshIntervalSeconds setting. Clamped to the same 30s floor
+    // the config page enforces, so a hand-edited config file cannot turn this
+    // into a hot loop spawning a CLI process. Restarts on an interval change.
+    Timer {
+        running: true
+        repeat: true
+        interval: Math.max(30, Plasmoid.configuration.refreshIntervalSeconds) * 1000
+        onTriggered: {
+            if (!client.busy)
+                client.fetch(root.period, "all");
+        }
+    }
+
     preferredRepresentation: compactRepresentation
 
     compactRepresentation: CompactRepresentation {
