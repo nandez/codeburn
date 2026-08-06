@@ -19,6 +19,7 @@ PlasmoidItem {
 
     CodeBurnClient {
         id: client
+        codeburnPath: Plasmoid.configuration.codeburnPath
 
         onLoaded: function (data) {
             root.errorMessage = "";
