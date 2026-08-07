@@ -59,6 +59,13 @@ ColumnLayout {
         }
     }
 
+    SpendChart {
+        Layout.fillWidth: true
+        payload: full.payload
+        symbol: full.payload ? full.payload.currencySymbol : "$"
+        rate: full.payload ? full.payload.currencyRate : 1
+    }
+
     ProviderTabs {
         Layout.fillWidth: true
         current: full.provider
