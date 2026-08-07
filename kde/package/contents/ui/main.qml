@@ -10,6 +10,7 @@ PlasmoidItem {
     property string errorMessage: ""
     property string period: "today"
     property string insight: "activity"
+    property string provider: "all"
 
     readonly property string panelText: {
         if (errorMessage.length > 0) return "!";
@@ -36,14 +37,22 @@ PlasmoidItem {
             return;
         root.period = newPeriod;
         root.payload = null;
-        client.fetch(newPeriod, "all");
+        client.fetch(newPeriod, root.provider);
     }
 
     function setInsight(name) {
         root.insight = name;
     }
 
-    Component.onCompleted: client.fetch(root.period, "all")
+    function setProvider(name) {
+        if (name === root.provider)
+            return;
+        root.provider = name;
+        root.payload = null;
+        client.fetch(root.period, name);
+    }
+
+    Component.onCompleted: client.fetch(root.period, root.provider)
 
     // Honours the refreshIntervalSeconds setting. Clamped to the same 30s floor
     // the config page enforces, so a hand-edited config file cannot turn this
@@ -54,7 +63,7 @@ PlasmoidItem {
         interval: Math.max(30, Plasmoid.configuration.refreshIntervalSeconds) * 1000
         onTriggered: {
             if (!client.busy)
-                client.fetch(root.period, "all");
+                client.fetch(root.period, root.provider);
         }
     }
 
@@ -70,7 +79,9 @@ PlasmoidItem {
         errorMessage: root.errorMessage
         period: root.period
         insight: root.insight
+        provider: root.provider
         onPeriodRequested: function (period) { root.setPeriod(period); }
         onInsightRequested: function (name) { root.setInsight(name); }
+        onProviderRequested: function (name) { root.setProvider(name); }
     }
 }

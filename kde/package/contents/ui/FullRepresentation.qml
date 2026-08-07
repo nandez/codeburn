@@ -18,6 +18,8 @@ ColumnLayout {
     signal periodRequested(string period)
     property string insight: "activity"
     signal insightRequested(string insight)
+    property string provider: "all"
+    signal providerRequested(string provider)
 
     Layout.minimumWidth: Kirigami.Units.gridUnit * 18
     Layout.minimumHeight: Kirigami.Units.gridUnit * 20
@@ -55,6 +57,12 @@ ColumnLayout {
                   : "Loading…"
             opacity: 0.7
         }
+    }
+
+    ProviderTabs {
+        Layout.fillWidth: true
+        current: full.provider
+        onProviderSelected: function (name) { full.providerRequested(name); }
     }
 
     PeriodTabs {
