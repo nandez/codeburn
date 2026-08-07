@@ -63,7 +63,16 @@ ColumnLayout {
 
                 HoverHandler {
                     id: hover
-                    onHoveredChanged: chart.hoveredIndex = hovered ? index : -1
+                    // Only clear if THIS bar is the one currently showing. Moving
+                    // the pointer straight from one bar to the next fires the new
+                    // bar's enter and the old bar's leave in unspecified order; an
+                    // unconditional clear would blank the label mid-sweep.
+                    onHoveredChanged: {
+                        if (hovered)
+                            chart.hoveredIndex = index;
+                        else if (chart.hoveredIndex === index)
+                            chart.hoveredIndex = -1;
+                    }
                 }
             }
         }
