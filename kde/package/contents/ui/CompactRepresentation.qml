@@ -27,16 +27,47 @@ MouseArea {
         text: "$8888.88"
     }
 
-    Layout.minimumWidth: vertical ? 0 : widest.width + Kirigami.Units.smallSpacing * 2
-    Layout.minimumHeight: vertical ? label.implicitHeight + Kirigami.Units.smallSpacing * 2 : 0
+    Layout.minimumWidth: vertical
+        ? 0
+        : flame.implicitWidth + content.columnSpacing + widest.width
+          + Kirigami.Units.smallSpacing * 2
+    Layout.minimumHeight: vertical
+        ? content.implicitHeight + Kirigami.Units.smallSpacing * 2
+        : 0
 
     onClicked: compactRoot.toggleExpanded()
 
-    PlasmaComponents.Label {
-        id: label
+    // Side by side on a horizontal panel, stacked on a vertical one, which is
+    // the only arrangement that fits a panel a few gridUnits wide.
+    GridLayout {
+        id: content
+
         anchors.centerIn: parent
-        text: compactRoot.panelText
-        font.pointSize: Kirigami.Theme.smallFont.pointSize
-        horizontalAlignment: Text.AlignHCenter
+        columns: compactRoot.vertical ? 1 : 2
+        rowSpacing: 0
+        columnSpacing: Kirigami.Units.smallSpacing
+
+        // Mirrors gnome/indicator.js _buildPanelButton, which draws the flame
+        // as an emoji in a label. The codeburn-symbolic.svg that GNOME ships
+        // alongside it is never referenced by any of its code.
+        PlasmaComponents.Label {
+            id: flame
+            text: "🔥"
+            font.pointSize: Kirigami.Theme.smallFont.pointSize
+            Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
+        }
+
+        // Deliberately NOT width-pinned. Reserving the widest string here and
+        // centring inside it left "$136" floating in a box sized for
+        // "$8888.88", which reads as a gap after the flame. The reserve now
+        // lives on the applet's Layout.minimumWidth instead: the panel slot
+        // still never resizes, and the flame and amount stay adjacent.
+        PlasmaComponents.Label {
+            id: label
+            text: compactRoot.panelText
+            font.pointSize: Kirigami.Theme.smallFont.pointSize
+            horizontalAlignment: Text.AlignHCenter
+            Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
+        }
     }
 }
