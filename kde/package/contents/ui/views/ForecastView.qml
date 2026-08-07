@@ -27,7 +27,7 @@ ColumnLayout {
     PlasmaComponents.Label {
         visible: !view.model.ready
         text: "Need at least 3 days of history"
-        opacity: 0.7
+        color: Kirigami.Theme.disabledTextColor
     }
 
     ColumnLayout {

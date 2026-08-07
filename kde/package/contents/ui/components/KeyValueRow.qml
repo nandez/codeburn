@@ -15,11 +15,12 @@ RowLayout {
         text: row.label
         Layout.fillWidth: true
         elide: Text.ElideRight
-        opacity: 0.8
+        color: Kirigami.Theme.disabledTextColor
     }
 
     PlasmaComponents.Label {
         text: row.value
+        font.features: ({ "tnum": 1 })
         horizontalAlignment: Text.AlignRight
     }
 }

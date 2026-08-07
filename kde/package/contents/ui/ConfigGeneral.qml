@@ -22,7 +22,7 @@ Kirigami.FormLayout {
     QQC2.Label {
         text: "Set this if the widget shows \"!\" — plasmashell does not inherit your shell's PATH."
         wrapMode: Text.Wrap
-        opacity: 0.7
+        color: Kirigami.Theme.disabledTextColor
         Layout.maximumWidth: Kirigami.Units.gridUnit * 20
     }
 
@@ -47,7 +47,7 @@ Kirigami.FormLayout {
               + "is measurably slower on a long history. Left off, the CLI is "
               + "called with --no-optimize and the tab is hidden."
         wrapMode: Text.Wrap
-        opacity: 0.7
+        color: Kirigami.Theme.disabledTextColor
         Layout.maximumWidth: Kirigami.Units.gridUnit * 20
     }
 
@@ -108,7 +108,7 @@ Kirigami.FormLayout {
               + "held in USD, so switching display currency never changes "
               + "whether the alert fires."
         wrapMode: Text.Wrap
-        opacity: 0.7
+        color: Kirigami.Theme.disabledTextColor
         Layout.maximumWidth: Kirigami.Units.gridUnit * 20
     }
 }

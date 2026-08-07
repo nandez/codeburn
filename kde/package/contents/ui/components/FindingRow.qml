@@ -43,6 +43,7 @@ RowLayout {
     PlasmaComponents.Label {
         text: Format.formatCost(row.savings, row.symbol, row.rate)
         color: row.impactColor
+        font.features: ({ "tnum": 1 })
         horizontalAlignment: Text.AlignRight
     }
 }

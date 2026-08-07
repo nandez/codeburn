@@ -25,7 +25,8 @@ ColumnLayout {
 
     PlasmaComponents.Label {
         Layout.fillWidth: true
-        opacity: 0.8
+        color: Kirigami.Theme.disabledTextColor
+        font.features: ({ "tnum": 1 })
         font.pointSize: Kirigami.Theme.smallFont.pointSize
         text: {
             if (chart.hoveredIndex < 0 || chart.hoveredIndex >= chart.model.columns.length)
@@ -55,7 +56,7 @@ ColumnLayout {
                     anchors.bottom: parent.bottom
                     width: parent.width
                     height: Math.max(2, parent.height * modelData.fraction)
-                    radius: 1
+                    radius: 2
                     color: hover.hovered
                            ? Kirigami.Theme.textColor
                            : Kirigami.Theme.highlightColor

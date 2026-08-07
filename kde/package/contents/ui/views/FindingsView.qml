@@ -21,7 +21,7 @@ ColumnLayout {
         visible: view.payload !== null && view.payload.findingCount > 0
         text: `${Format.formatCount(view.payload ? view.payload.findingCount : 0)} findings`
               + ` · save ~${Format.formatCost(view.payload ? view.payload.findingSavings : 0, view.symbol, view.rate)}`
-        opacity: 0.7
+        color: Kirigami.Theme.disabledTextColor
     }
 
     Repeater {
@@ -42,19 +42,19 @@ ColumnLayout {
         visible: view.payload !== null
                  && view.payload.findingCount > view.findings.length
         text: `+${view.payload ? view.payload.findingCount - view.findings.length : 0} more`
-        opacity: 0.7
+        color: Kirigami.Theme.disabledTextColor
     }
 
     PlasmaComponents.Label {
         visible: view.payload !== null && view.payload.findingCount === 0
         text: "No optimize findings in this period"
-        opacity: 0.7
+        color: Kirigami.Theme.disabledTextColor
     }
 
     PlasmaComponents.Label {
         visible: view.payload !== null && view.payload.findingCount > 0
         text: "Run `codeburn optimize` to act on these"
-        opacity: 0.6
+        color: Kirigami.Theme.disabledTextColor
         wrapMode: Text.Wrap
         Layout.fillWidth: true
     }

@@ -24,12 +24,14 @@ RowLayout {
 
     PlasmaComponents.Label {
         text: Format.formatCost(row.cost, row.symbol, row.rate)
+        font.features: ({ "tnum": 1 })
         horizontalAlignment: Text.AlignRight
     }
 
     PlasmaComponents.Label {
         text: Format.formatCount(row.calls) + " calls"
-        opacity: 0.7
+        color: Kirigami.Theme.disabledTextColor
+        font.features: ({ "tnum": 1 })
         Layout.preferredWidth: Kirigami.Units.gridUnit * 5
         horizontalAlignment: Text.AlignRight
     }

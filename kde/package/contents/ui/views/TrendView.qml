@@ -27,7 +27,7 @@ ColumnLayout {
     PlasmaComponents.Label {
         visible: view.rows.length === 0
         text: "Not enough history yet"
-        opacity: 0.7
+        color: Kirigami.Theme.disabledTextColor
     }
 
     Repeater {

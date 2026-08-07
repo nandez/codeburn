@@ -27,16 +27,30 @@ ColumnLayout {
         Layout.fillWidth: true
         spacing: Kirigami.Units.smallSpacing
 
+        // Column headers label the data rather than compete with them, so they
+        // take the small utility size and the muted role.
         Item { Layout.preferredWidth: Kirigami.Units.gridUnit * 4 }
-        PlasmaComponents.Label { text: "Name"; Layout.fillWidth: true; opacity: 0.6 }
-        PlasmaComponents.Label { text: "Cost"; opacity: 0.6 }
         PlasmaComponents.Label {
-            text: "Turns"; opacity: 0.6
+            text: "Name"; Layout.fillWidth: true
+            color: Kirigami.Theme.disabledTextColor
+            font.pointSize: Kirigami.Theme.smallFont.pointSize
+        }
+        PlasmaComponents.Label {
+            text: "Cost"
+            color: Kirigami.Theme.disabledTextColor
+            font.pointSize: Kirigami.Theme.smallFont.pointSize
+        }
+        PlasmaComponents.Label {
+            text: "Turns"
+            color: Kirigami.Theme.disabledTextColor
+            font.pointSize: Kirigami.Theme.smallFont.pointSize
             Layout.preferredWidth: Kirigami.Units.gridUnit * 2
             horizontalAlignment: Text.AlignRight
         }
         PlasmaComponents.Label {
-            text: "1-shot"; opacity: 0.6
+            text: "1-shot"
+            color: Kirigami.Theme.disabledTextColor
+            font.pointSize: Kirigami.Theme.smallFont.pointSize
             Layout.preferredWidth: Kirigami.Units.gridUnit * 2.5
             horizontalAlignment: Text.AlignRight
         }
@@ -59,7 +73,7 @@ ColumnLayout {
     PlasmaComponents.Label {
         visible: view.payload !== null && view.payload.activities.length === 0
         text: "No activity in this period"
-        opacity: 0.7
+        color: Kirigami.Theme.disabledTextColor
     }
 
     PlasmaComponents.Label {

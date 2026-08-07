@@ -73,6 +73,11 @@ ColumnLayout {
                       ? Format.formatCost(full.payload.cost, full.currencySymbol, full.fxRate)
                       : "—"
                 font.pointSize: Kirigami.Theme.defaultFont.pointSize + 10
+                font.bold: true
+                // Tabular figures: the total refreshes on a timer, and
+                // proportional digits make it twitch as the width changes.
+                font.features: ({ "tnum": 1 })
+                color: Kirigami.Theme.highlightColor
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 // Still the previous currency's real figure, dimmed to show it
@@ -99,7 +104,7 @@ ColumnLayout {
             text: full.payload
                   ? `${full.payload.label} · ${full.payload.calls} calls · ${full.payload.sessions} sessions`
                   : "Loading…"
-            opacity: 0.7
+            color: Kirigami.Theme.disabledTextColor
         }
     }
 
