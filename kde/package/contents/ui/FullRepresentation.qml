@@ -20,6 +20,10 @@ ColumnLayout {
     signal insightRequested(string insight)
     property string provider: "all"
     signal providerRequested(string provider)
+    property string currencyCode: "USD"
+    property string currencySymbol: "$"
+    property real fxRate: 1
+    signal currencyRequested(string code)
 
     Layout.minimumWidth: Kirigami.Units.gridUnit * 18
     Layout.minimumHeight: Kirigami.Units.gridUnit * 20
@@ -45,8 +49,7 @@ ColumnLayout {
 
         PlasmaComponents.Label {
             text: full.payload
-                  ? Format.formatCost(full.payload.cost, full.payload.currencySymbol,
-                                      full.payload.currencyRate)
+                  ? Format.formatCost(full.payload.cost, full.currencySymbol, full.fxRate)
                   : "—"
             font.pointSize: Kirigami.Theme.defaultFont.pointSize + 10
         }
@@ -62,8 +65,8 @@ ColumnLayout {
     SpendChart {
         Layout.fillWidth: true
         payload: full.payload
-        symbol: full.payload ? full.payload.currencySymbol : "$"
-        rate: full.payload ? full.payload.currencyRate : 1
+        symbol: full.currencySymbol
+        rate: full.fxRate
     }
 
     ProviderTabs {
@@ -101,8 +104,8 @@ ColumnLayout {
         id: activityComponent
         ActivityView {
             payload: full.payload
-            symbol: full.payload ? full.payload.currencySymbol : "$"
-            rate: full.payload ? full.payload.currencyRate : 1
+            symbol: full.currencySymbol
+            rate: full.fxRate
         }
     }
 
@@ -110,8 +113,8 @@ ColumnLayout {
         id: trendComponent
         TrendView {
             payload: full.payload
-            symbol: full.payload ? full.payload.currencySymbol : "$"
-            rate: full.payload ? full.payload.currencyRate : 1
+            symbol: full.currencySymbol
+            rate: full.fxRate
         }
     }
 
@@ -119,8 +122,8 @@ ColumnLayout {
         id: forecastComponent
         ForecastView {
             payload: full.payload
-            symbol: full.payload ? full.payload.currencySymbol : "$"
-            rate: full.payload ? full.payload.currencyRate : 1
+            symbol: full.currencySymbol
+            rate: full.fxRate
         }
     }
 
@@ -128,8 +131,8 @@ ColumnLayout {
         id: pulseComponent
         PulseView {
             payload: full.payload
-            symbol: full.payload ? full.payload.currencySymbol : "$"
-            rate: full.payload ? full.payload.currencyRate : 1
+            symbol: full.currencySymbol
+            rate: full.fxRate
         }
     }
 
@@ -137,9 +140,21 @@ ColumnLayout {
         id: statsComponent
         StatsView {
             payload: full.payload
-            symbol: full.payload ? full.payload.currencySymbol : "$"
-            rate: full.payload ? full.payload.currencyRate : 1
+            symbol: full.currencySymbol
+            rate: full.fxRate
         }
+    }
+
+    RowLayout {
+        Layout.fillWidth: true
+        spacing: Kirigami.Units.smallSpacing
+
+        CurrencyPicker {
+            current: full.currencyCode
+            onCurrencySelected: function (code) { full.currencyRequested(code); }
+        }
+
+        Item { Layout.fillWidth: true }
     }
 
     Item { Layout.fillHeight: true }

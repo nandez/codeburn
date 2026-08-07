@@ -2,6 +2,7 @@ import QtQuick
 import org.kde.plasma.plasmoid
 
 import "lib/format.mjs" as Format
+import "lib/currency.mjs" as Currency
 
 PlasmoidItem {
     id: root
@@ -12,11 +13,41 @@ PlasmoidItem {
     property string insight: "activity"
     property string provider: "all"
 
+    property string currencyCode: "USD"
+    property real fxRate: 1
+    readonly property string currencySymbol: Currency.findCurrency(root.currencyCode).symbol
+
     readonly property string panelText: {
         if (errorMessage.length > 0) return "!";
         if (payload === null) return "—";
-        return Format.formatPanelCost(payload.cost * payload.currencyRate,
-                                      payload.currencySymbol);
+        return Format.formatPanelCost(payload.cost * root.fxRate, root.currencySymbol);
+    }
+
+    FxClient {
+        id: fx
+        onRateReady: function (code, rate) {
+            if (code === root.currencyCode)
+                root.fxRate = rate;
+        }
+    }
+
+    function setCurrency(code) {
+        root.currencyCode = code;
+        root.fxRate = 1;
+        fx.fetchRate(code);
+    }
+
+    // The user's own choice wins for the rest of the session; until they make
+    // one, follow whatever currency the CLI already applied. Seeding from the
+    // payload is why this port needs no config-file reading.
+    property bool _currencySeeded: false
+
+    onPayloadChanged: {
+        if (root._currencySeeded || root.payload === null)
+            return;
+        root._currencySeeded = true;
+        if (root.payload.currencyCode !== "USD")
+            root.setCurrency(root.payload.currencyCode);
     }
 
     CodeBurnClient {
@@ -80,8 +111,12 @@ PlasmoidItem {
         period: root.period
         insight: root.insight
         provider: root.provider
+        currencyCode: root.currencyCode
+        currencySymbol: root.currencySymbol
+        fxRate: root.fxRate
         onPeriodRequested: function (period) { root.setPeriod(period); }
         onInsightRequested: function (name) { root.setInsight(name); }
         onProviderRequested: function (name) { root.setProvider(name); }
+        onCurrencyRequested: function (code) { root.setCurrency(code); }
     }
 }
