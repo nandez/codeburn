@@ -25,11 +25,6 @@ ColumnLayout {
     spacing: Kirigami.Units.smallSpacing
 
     PlasmaComponents.Label {
-        text: "Trend"
-        font.bold: true
-    }
-
-    PlasmaComponents.Label {
         visible: view.rows.length === 0
         text: "Not enough history yet"
         opacity: 0.7

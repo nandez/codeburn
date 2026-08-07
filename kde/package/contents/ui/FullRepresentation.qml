@@ -7,6 +7,7 @@ import org.kde.kirigami as Kirigami
 import "components"
 import "views"
 import "lib/format.mjs" as Format
+import "lib/views.mjs" as Views
 
 ColumnLayout {
     id: full
@@ -23,7 +24,10 @@ ColumnLayout {
     property string currencyCode: "USD"
     property string currencySymbol: "$"
     property real fxRate: 1
+    property bool fxBusy: false
     signal currencyRequested(string code)
+    property bool showFindings: false
+    property var budget: null
 
     Layout.minimumWidth: Kirigami.Units.gridUnit * 18
     Layout.minimumHeight: Kirigami.Units.gridUnit * 20
@@ -42,16 +46,53 @@ ColumnLayout {
         Layout.fillWidth: true
     }
 
+    // BudgetAlert derives its own visibility from `exceeded`, so the error case
+    // is folded in here rather than overriding `visible` from outside.
+    BudgetAlert {
+        Layout.fillWidth: true
+        exceeded: full.errorMessage.length === 0
+                  && full.budget !== null && full.budget.exceeded
+        cost: full.budget ? full.budget.cost : 0
+        threshold: full.budget ? full.budget.threshold : 0
+        symbol: full.currencySymbol
+    }
+
     ColumnLayout {
         visible: full.errorMessage.length === 0
         Layout.fillWidth: true
         spacing: 0
 
-        PlasmaComponents.Label {
-            text: full.payload
-                  ? Format.formatCost(full.payload.cost, full.currencySymbol, full.fxRate)
-                  : "—"
-            font.pointSize: Kirigami.Theme.defaultFont.pointSize + 10
+        // The currency picker shares the hero row rather than owning a row of
+        // its own at the bottom of the popup.
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: Kirigami.Units.smallSpacing
+
+            PlasmaComponents.Label {
+                text: full.payload
+                      ? Format.formatCost(full.payload.cost, full.currencySymbol, full.fxRate)
+                      : "—"
+                font.pointSize: Kirigami.Theme.defaultFont.pointSize + 10
+                Layout.fillWidth: true
+                elide: Text.ElideRight
+                // Still the previous currency's real figure, dimmed to show it
+                // is about to be restated rather than that it is wrong.
+                opacity: full.fxBusy ? 0.4 : 1
+            }
+
+            PlasmaComponents.BusyIndicator {
+                visible: full.fxBusy
+                running: full.fxBusy
+                Layout.alignment: Qt.AlignTop
+                Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                Layout.preferredHeight: Kirigami.Units.iconSizes.small
+            }
+
+            CurrencyPicker {
+                Layout.alignment: Qt.AlignTop
+                current: full.currencyCode
+                onCurrencySelected: function (code) { full.currencyRequested(code); }
+            }
         }
 
         PlasmaComponents.Label {
@@ -69,21 +110,31 @@ ColumnLayout {
         rate: full.fxRate
     }
 
-    ProviderTabs {
+    // Provider and period share one row of dropdowns, replacing two full-width
+    // rows of buttons and leaving the whole width to the insight bar.
+    RowLayout {
         Layout.fillWidth: true
-        current: full.provider
-        onProviderSelected: function (name) { full.providerRequested(name); }
+        spacing: Kirigami.Units.smallSpacing
+
+        FilterSelect {
+            Layout.fillWidth: true
+            options: Views.PROVIDERS
+            current: full.provider
+            onOptionSelected: function (id) { full.providerRequested(id); }
+        }
+
+        FilterSelect {
+            Layout.fillWidth: true
+            options: Views.PERIODS
+            current: full.period
+            onOptionSelected: function (id) { full.periodRequested(id); }
+        }
     }
 
-    PeriodTabs {
-        Layout.fillWidth: true
-        current: full.period
-        onPeriodSelected: function (period) { full.periodRequested(period); }
-    }
-
-    InsightTabs {
+    InsightBar {
         Layout.fillWidth: true
         current: full.insight
+        showFindings: full.showFindings
         onInsightSelected: function (name) { full.insightRequested(name); }
     }
 
@@ -95,6 +146,7 @@ ColumnLayout {
             case "forecast": return forecastComponent;
             case "pulse":    return pulseComponent;
             case "stats":    return statsComponent;
+            case "findings": return full.showFindings ? findingsComponent : activityComponent;
             default:         return activityComponent;
             }
         }
@@ -145,16 +197,13 @@ ColumnLayout {
         }
     }
 
-    RowLayout {
-        Layout.fillWidth: true
-        spacing: Kirigami.Units.smallSpacing
-
-        CurrencyPicker {
-            current: full.currencyCode
-            onCurrencySelected: function (code) { full.currencyRequested(code); }
+    Component {
+        id: findingsComponent
+        FindingsView {
+            payload: full.payload
+            symbol: full.currencySymbol
+            rate: full.fxRate
         }
-
-        Item { Layout.fillWidth: true }
     }
 
     Item { Layout.fillHeight: true }

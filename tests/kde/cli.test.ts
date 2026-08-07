@@ -94,6 +94,33 @@ describe('buildCommand', () => {
   })
 })
 
+describe('buildArgv — optimize opt-in', () => {
+  // Findings are suppressed by default because the optimize pass costs real
+  // time on a long history; the widget only pays for it when the user asks.
+  it('suppresses optimize by default', () => {
+    expect(buildArgv('today', 'all', '')).toContain('--no-optimize')
+    expect(buildArgv('today', 'all', '', false)).toContain('--no-optimize')
+  })
+
+  it('omits --no-optimize when findings are requested', () => {
+    expect(buildArgv('today', 'all', '', true)).not.toContain('--no-optimize')
+  })
+
+  it('changes nothing else when findings are requested', () => {
+    expect(buildArgv('month', 'claude', '/opt/cb/codeburn', true)).toEqual([
+      '/opt/cb/codeburn', 'status',
+      '--format', 'menubar-json',
+      '--period', 'month',
+      '--provider', 'claude',
+    ])
+  })
+
+  it('carries the flag through buildCommand', () => {
+    expect(buildCommand('today', 'all', '', true)).not.toContain('--no-optimize')
+    expect(buildCommand('today', 'all', '', false)).toContain("'--no-optimize'")
+  })
+})
+
 describe('buildArgv — six month period', () => {
   it('passes the all period through unchanged', () => {
     expect(buildArgv('all', 'all', '')).toContain('all')

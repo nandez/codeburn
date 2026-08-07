@@ -26,7 +26,10 @@ export function pathPrefix() {
   return `PATH="$PATH:${additionalPaths().join(':')}"`;
 }
 
-export function buildArgv(period, provider, codeburnPath) {
+// includeOptimize defaults to false: the optimize pass adds noticeable latency
+// on a long history, and without it the CLI reports zero findings. The widget
+// only pays for it when the user turns the findings section on.
+export function buildArgv(period, provider, codeburnPath, includeOptimize) {
   const base = (codeburnPath && SAFE_ARG_RE.test(codeburnPath))
     ? codeburnPath.split(' ').filter(s => s.length > 0)
     : ['codeburn'];
@@ -36,8 +39,10 @@ export function buildArgv(period, provider, codeburnPath) {
     'status',
     '--format', 'menubar-json',
     '--period', period,
-    '--no-optimize',
   ];
+
+  if (!includeOptimize)
+    argv.push('--no-optimize');
 
   if (provider && provider !== 'all')
     argv.push('--provider', provider);
@@ -49,7 +54,7 @@ function shellQuote(s) {
   return `'${String(s).replace(/'/g, `'\\''`)}'`;
 }
 
-export function buildCommand(period, provider, codeburnPath) {
-  const argv = buildArgv(period, provider, codeburnPath);
+export function buildCommand(period, provider, codeburnPath, includeOptimize) {
+  const argv = buildArgv(period, provider, codeburnPath, includeOptimize);
   return `${pathPrefix()} ${argv.map(shellQuote).join(' ')}`;
 }

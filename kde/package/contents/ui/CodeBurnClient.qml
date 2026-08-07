@@ -8,6 +8,7 @@ Item {
     id: root
 
     property string codeburnPath: ""
+    property bool includeOptimize: false
     readonly property bool busy: _inFlight.length > 0
 
     property string _inFlight: ""
@@ -20,7 +21,7 @@ Item {
         if (_inFlight.length > 0)
             source.disconnectSource(_inFlight);
 
-        var cmd = Cli.buildCommand(period, provider, codeburnPath);
+        var cmd = Cli.buildCommand(period, provider, codeburnPath, includeOptimize);
         _inFlight = cmd;
         source.connectSource(cmd);
     }

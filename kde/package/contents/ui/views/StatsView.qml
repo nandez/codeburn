@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import org.kde.plasma.components as PlasmaComponents
 import org.kde.kirigami as Kirigami
 
 import "../components"
@@ -19,11 +18,6 @@ ColumnLayout {
         view.payload ? view.payload.daily : [])
 
     spacing: Kirigami.Units.smallSpacing
-
-    PlasmaComponents.Label {
-        text: "Stats"
-        font.bold: true
-    }
 
     KeyValueRow {
         Layout.fillWidth: true

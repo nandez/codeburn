@@ -24,11 +24,6 @@ ColumnLayout {
 
     spacing: Kirigami.Units.smallSpacing
 
-    PlasmaComponents.Label {
-        text: "Pulse"
-        font.bold: true
-    }
-
     RowLayout {
         Layout.fillWidth: true
         spacing: Kirigami.Units.largeSpacing

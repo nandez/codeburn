@@ -14,5 +14,19 @@
       <label>Seconds between automatic refreshes.</label>
       <default>300</default>
     </entry>
+    <entry name="showFindings" type="Bool">
+      <label>Fetch optimize findings. Off by default because the optimize pass
+      adds noticeable latency on a long history.</label>
+      <default>false</default>
+    </entry>
+    <entry name="budgetAlertEnabled" type="Bool">
+      <label>Warn in the popup once the period's spend reaches the threshold.</label>
+      <default>false</default>
+    </entry>
+    <entry name="budgetThreshold" type="Double">
+      <label>Budget threshold in USD, matching the payload's own units. Zero
+      means unset.</label>
+      <default>0</default>
+    </entry>
   </group>
 </kcfg>

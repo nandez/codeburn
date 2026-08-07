@@ -4,9 +4,8 @@ A Plasma 6 widget that shows your CodeBurn spend in the panel, mirroring the
 existing `gnome/` extension and `mac/` menubar. It shells out to the `codeburn`
 CLI and parses `--format menubar-json`, exactly as those clients do.
 
-**Status: this is a spike, not a finished widget.** One of the six popup views
-(Activity) is implemented, to measure what the remaining five would cost. See
-[Scope](#scope) below.
+**Status: this began as a spike and has since been filled in.** All six popup
+views are implemented. See [Scope](#scope) below for what is and is not covered.
 
 ## Requirements
 
@@ -54,8 +53,8 @@ package/contents/
     ├── CompactRepresentation.qml the panel number
     ├── FullRepresentation.qml    the popup
     ├── ConfigGeneral.qml         settings page
-    ├── views/ActivityView.qml    the one ported view
-    ├── components/               PeriodTabs, ActivityRow
+    ├── views/                    Activity, Trend, Forecast, Pulse, Stats, Findings
+    ├── components/               tabs, rows, chart, currency picker, budget alert
     └── lib/*.mjs                 pure logic, imported by QML and by vitest
 ```
 
@@ -88,12 +87,27 @@ Two things cost time to discover, both verified against Plasma 6.7.3:
 
 ## Scope
 
-Implemented: panel number, popup with hero total, period tabs (Today / Week /
-30d / Month), Activity view, executable-path and refresh-interval settings.
+Implemented: panel number, popup with hero total, spend chart with hover detail,
+period tabs (Today / Week / 30d / Month), per-provider filter tabs, insight tabs
+switching between Activity, Trend, Forecast, Pulse, Stats and Findings views, the
+currency picker with live FX, budget alerts, and settings for the executable
+path, refresh interval, findings and budget.
 
-Not implemented (deliberately — this is a spike): Trend, Forecast, Pulse, Stats
-and Findings views, the currency picker with live FX, per-provider filter tabs,
-budget alerts, and insight pills. All exist in `gnome/indicator.js`.
+Not implemented: the terminal-spawning action behind GNOME's findings row
+(`codeburn optimize` is printed as a hint instead — picking a terminal emulator
+portably is its own problem), and desktop notifications for budget alerts.
+
+### Two deliberate divergences from `gnome/`
+
+- **Findings are opt-in.** Both `gnome/dataClient.js` and this widget call the
+  CLI with `--no-optimize`, which forces `optimize.findingCount` to 0 — so
+  GNOME's findings section can never show anything. Here the *Optimize findings*
+  setting drops that flag, and the Findings tab is hidden while it is off.
+  Measured on a real history, the optimize pass adds roughly 0.4s to a `month`
+  refresh, which is why it is not the default.
+- **The budget threshold is stored in USD.** GNOME converts both the spend and
+  the threshold by the FX rate before comparing, which cancels out; storing USD
+  makes it explicit that changing display currency cannot flip an alert.
 
 ## Credit
 

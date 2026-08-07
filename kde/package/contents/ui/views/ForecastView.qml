@@ -25,11 +25,6 @@ ColumnLayout {
     spacing: Kirigami.Units.smallSpacing
 
     PlasmaComponents.Label {
-        text: "Forecast"
-        font.bold: true
-    }
-
-    PlasmaComponents.Label {
         visible: !view.model.ready
         text: "Need at least 3 days of history"
         opacity: 0.7

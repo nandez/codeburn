@@ -87,6 +87,41 @@ describe('normalize — extended fields', () => {
     expect(r.findingSavings).toBe(12.5)
   })
 
+  it('carries the top findings list', () => {
+    const r = normalize({ optimize: { topFindings: [
+      { title: '3 MCP servers with low tool coverage', impact: 'high', savingsUSD: 0.67 },
+      { title: '2 context-heavy sessions', impact: 'medium', savingsUSD: 0.3 },
+    ] } })
+    expect(r.findings).toHaveLength(2)
+    expect(r.findings[0].title).toBe('3 MCP servers with low tool coverage')
+    expect(r.findings[0].impact).toBe('high')
+    expect(r.findings[0].savings).toBe(0.67)
+  })
+
+  it('drops malformed finding entries rather than rendering undefined', () => {
+    const r = normalize({ optimize: { topFindings: [
+      { title: 'Real finding', impact: 'low', savingsUSD: 1 },
+      null,
+      {},
+      { impact: 'high' },
+    ] } })
+    expect(r.findings).toHaveLength(1)
+    expect(r.findings[0].title).toBe('Real finding')
+  })
+
+  it('defaults an unknown impact to low rather than passing it through', () => {
+    const r = normalize({ optimize: { topFindings: [
+      { title: 'Odd', impact: 'catastrophic', savingsUSD: 1 },
+    ] } })
+    expect(r.findings[0].impact).toBe('low')
+  })
+
+  it('defaults findings to an empty list under --no-optimize', () => {
+    expect(normalize({ optimize: { findingCount: 0, savingsUSD: 0, topFindings: [] } }).findings)
+      .toEqual([])
+    expect(normalize({}).findings).toEqual([])
+  })
+
   it('carries the currency code the CLI applied', () => {
     expect(normalize({ currency: { code: 'EUR', symbol: '€', rate: 0.9 } }).currencyCode).toBe('EUR')
   })

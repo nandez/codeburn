@@ -3,6 +3,7 @@ import org.kde.plasma.plasmoid
 
 import "lib/format.mjs" as Format
 import "lib/currency.mjs" as Currency
+import "lib/budget.mjs" as Budget
 
 PlasmoidItem {
     id: root
@@ -13,9 +14,27 @@ PlasmoidItem {
     property string insight: "activity"
     property string provider: "all"
 
+    // currencyCode/fxRate are the committed pair that everything displayed is
+    // converted with. They only ever change together, when a rate arrives —
+    // adopting the new symbol before its rate briefly rendered USD magnitudes
+    // under, say, a euro sign.
     property string currencyCode: "USD"
     property real fxRate: 1
     readonly property string currencySymbol: Currency.findCurrency(root.currencyCode).symbol
+
+    property string pendingCurrency: ""
+    readonly property bool fxBusy: root.pendingCurrency.length > 0
+
+    // The picker follows the click immediately even though the amounts below it
+    // stay in the old currency until the rate lands.
+    readonly property string selectedCurrency: root.fxBusy ? root.pendingCurrency
+                                                           : root.currencyCode
+
+    readonly property var budget: Budget.budgetStatus(
+        Plasmoid.configuration.budgetAlertEnabled,
+        Plasmoid.configuration.budgetThreshold,
+        root.payload ? root.payload.cost : 0,
+        root.fxRate)
 
     readonly property string panelText: {
         if (errorMessage.length > 0) return "!";
@@ -25,15 +44,27 @@ PlasmoidItem {
 
     FxClient {
         id: fx
+
         onRateReady: function (code, rate) {
-            if (code === root.currencyCode)
-                root.fxRate = rate;
+            if (code !== root.pendingCurrency)
+                return;
+            root.currencyCode = code;
+            root.fxRate = rate;
+            root.pendingCurrency = "";
+        }
+
+        // Keep the currency that is already on screen. Its rate is still
+        // correct, so the popup stays truthful rather than falling back to 1.
+        onRateFailed: function (code) {
+            if (code === root.pendingCurrency)
+                root.pendingCurrency = "";
         }
     }
 
     function setCurrency(code) {
-        root.currencyCode = code;
-        root.fxRate = 1;
+        if (code === root.currencyCode && !root.fxBusy)
+            return;
+        root.pendingCurrency = code;
         fx.fetchRate(code);
     }
 
@@ -53,6 +84,7 @@ PlasmoidItem {
     CodeBurnClient {
         id: client
         codeburnPath: Plasmoid.configuration.codeburnPath
+        includeOptimize: Plasmoid.configuration.showFindings
 
         onLoaded: function (data) {
             root.errorMessage = "";
@@ -73,6 +105,20 @@ PlasmoidItem {
 
     function setInsight(name) {
         root.insight = name;
+    }
+
+    // Toggling the setting changes the CLI arguments, so the current payload
+    // carries the wrong optimize block either way: with it off the findings are
+    // stale, with it on they were never fetched. Refetch, and step off the
+    // Findings tab if it just disappeared.
+    Connections {
+        target: Plasmoid.configuration
+        function onShowFindingsChanged() {
+            if (!Plasmoid.configuration.showFindings && root.insight === "findings")
+                root.insight = "activity";
+            root.payload = null;
+            client.fetch(root.period, root.provider);
+        }
     }
 
     function setProvider(name) {
@@ -111,9 +157,12 @@ PlasmoidItem {
         period: root.period
         insight: root.insight
         provider: root.provider
-        currencyCode: root.currencyCode
+        currencyCode: root.selectedCurrency
         currencySymbol: root.currencySymbol
         fxRate: root.fxRate
+        fxBusy: root.fxBusy
+        showFindings: Plasmoid.configuration.showFindings
+        budget: root.budget
         onPeriodRequested: function (period) { root.setPeriod(period); }
         onInsightRequested: function (name) { root.setInsight(name); }
         onProviderRequested: function (name) { root.setProvider(name); }

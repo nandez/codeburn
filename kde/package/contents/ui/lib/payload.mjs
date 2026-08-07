@@ -19,6 +19,10 @@ function list(v) {
   return Array.isArray(v) ? v : [];
 }
 
+// The impact drives a colour, so an unrecognised value degrades to the least
+// alarming one rather than reaching the view and rendering as no colour at all.
+const IMPACTS = ['high', 'medium', 'low'];
+
 export function normalize(raw) {
   const root = (raw && typeof raw === 'object') ? raw : {};
   const current = (root.current && typeof root.current === 'object') ? root.current : {};
@@ -38,6 +42,13 @@ export function normalize(raw) {
     oneShotRate: numOrNull(current.oneShotRate),
     findingCount: num(optimize.findingCount),
     findingSavings: num(optimize.savingsUSD),
+    findings: list(optimize.topFindings)
+      .filter(f => f && typeof f === 'object' && typeof f.title === 'string')
+      .map(f => ({
+        title: f.title,
+        impact: IMPACTS.indexOf(f.impact) === -1 ? 'low' : f.impact,
+        savings: num(f.savingsUSD),
+      })),
     currencyCode: str(currency.code, 'USD'),
     currencySymbol: str(currency.symbol, '$'),
     currencyRate: num(currency.rate) || 1,
